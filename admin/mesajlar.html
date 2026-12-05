@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Şikayet & Öneriler | Elara Yönetim Paneli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/font-awesome.min.css">
+    <link rel="stylesheet" href="../css/custom.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body class="elara-admin">
+    <!-- Sol menü -->
+    <aside class="adm-yan" aria-label="Yönetim menüsü">
+        <div class="adm-yan__logo">
+            <a href="panel.html"><span class="elara-logo">Elara<span>.</span></span></a>
+            <small>Yönetim Paneli</small>
+        </div>
+        <nav>
+            <ul class="adm-menu">
+                <li><a href="panel.html"><i class="fa fa-tachometer" aria-hidden="true"></i> Gösterge Paneli</a></li>
+                <li><a href="urunler.html"><i class="fa fa-tags" aria-hidden="true"></i> Ürünler</a></li>
+                <li><a href="duyurular.html"><i class="fa fa-bullhorn" aria-hidden="true"></i> Duyurular</a></li>
+                <li><a href="slider.html"><i class="fa fa-picture-o" aria-hidden="true"></i> Slider</a></li>
+                <li><a href="mesajlar.html" class="aktif"><i class="fa fa-envelope" aria-hidden="true"></i> Şikayet &amp; Öneriler <span class="adm-menu__rozet" id="adm-mesaj-rozet"></span></a></li>
+                <li><a href="sayfalar.html"><i class="fa fa-file-text-o" aria-hidden="true"></i> Sayfa İçerikleri</a></li>
+                <li><a href="birimler.html"><i class="fa fa-building-o" aria-hidden="true"></i> Birimlerimiz</a></li>
+                <li><a href="istatistikler.html"><i class="fa fa-bar-chart" aria-hidden="true"></i> İstatistikler</a></li>
+            </ul>
+        </nav>
+        <div class="adm-yan__alt">
+            <a href="../index.html" target="_blank"><i class="fa fa-external-link"></i> Siteyi Görüntüle</a>
+        </div>
+    </aside>
+
+    <div class="adm-ana">
+        <!-- Üst çubuk -->
+        <header class="adm-ust">
+            <button type="button" class="adm-menu-ac" aria-label="Menüyü aç"><i class="fa fa-bars"></i></button>
+            <h1>Şikayet & Öneriler</h1>
+            <div class="adm-ust__sag">
+                <div class="adm-kullanici">
+                    <span class="elara-avatar">CA</span>
+                    <span class="adm-ust__yazi"><strong>Ceren Alşan</strong><br><small>Yönetici</small></span>
+                </div>
+                <a href="index.html" title="Çıkış yap"><i class="fa fa-sign-out"></i> <span class="adm-ust__yazi">Çıkış</span></a>
+            </div>
+        </header>
+
+        <main class="adm-icerik">
+            <div class="adm-not">
+                <i class="fa fa-info-circle"></i>
+                <div>İletişim sayfasındaki Şikayet ve Öneri formundan müşteri ilişkileri temsilcisine (<strong>musteriiliskileri@elara.com.tr</strong>) gönderilen mesajlar. Sunucu olmadığı için burada örnek mesajlar listelenir.</div>
+            </div>
+            <div class="adm-kart" style="padding: 0;">
+                <div id="adm-mesaj-listesi"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Mesaj detayı (modal) -->
+    <div class="modal fade" id="adm-mesaj-modal" tabindex="-1" role="dialog" aria-labelledby="mm-baslik" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+            <div class="modal-content elara-modal">
+                <div class="modal-header">
+                    <div>
+                        <span class="adm-etiket" id="mm-tur"></span>
+                        <h4 class="modal-title" id="mm-baslik"></h4>
+                        <small id="mm-kimden"></small>
+                    </div>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Kapat"><span aria-hidden="true">&times;</span></button>
+                </div>
+                <div class="modal-body"><p id="mm-icerik"></p></div>
+                <div class="modal-footer">
+                    <button type="button" class="adm-btn adm-btn--acik" data-dismiss="modal">Kapat</button>
+                    <a href="#" id="mm-yanitla" class="adm-btn"><i class="fa fa-reply"></i> E-posta ile Yanıtla</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/jquery-3.3.1.min.js"></script>
+    <script src="../js/bootstrap.min.js"></script>
+    <script src="../js/elara-veri.js"></script>
+    <script src="../js/elara.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>

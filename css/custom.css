@@ -1,0 +1,1847 @@
+/* =========================================================
+   ELARA - Kadın Modası
+   Özel stil dosyası (custom.css)
+
+   Bu dosya şablonun orijinal style.css dosyasından SONRA
+   yüklenir. Böylece burada yazdığımız kurallar orijinal
+   kuralların üzerine yazar (CSS'te sonra gelen kazanır).
+   Orijinal dosyaya hiç dokunmadan siteyi özelleştiriyoruz.
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   1. RENK PALETİ VE FONTLAR (CSS değişkenleri)
+   Renkleri tek bir yerde tanımlıyoruz. Bir rengi değiştirmek
+   istersek sadece buradaki değeri değiştirmemiz yeterli.
+   --------------------------------------------------------- */
+:root {
+    --elara-pudra: #E8B4B8;        /* Ana pudra pembe: vurgu alanları */
+    --elara-pudra-acik: #F6E3E3;   /* Açık pudra: hover, rozetler */
+    --elara-gul: #A3536A;          /* Koyu gül: yazı vurguları (okunabilir kontrast) */
+    --elara-krem: #FAF3EE;         /* Krem: bölüm arka planları */
+    --elara-koyu: #4A3B3F;         /* Koyu mürdüm: butonlar, footer (siyah yerine) */
+    --elara-yazi: #5C5C5C;         /* Paragraf yazısı */
+
+    --font-baslik: "Playfair Display", Georgia, serif;
+    --font-govde: "Nunito Sans", sans-serif;
+}
+
+
+/* ---------------------------------------------------------
+   2. TİPOGRAFİ
+   Başlıklarda zarif, serifli Playfair Display;
+   gövde metninde şablonun okunaklı Nunito Sans fontu.
+   --------------------------------------------------------- */
+h1, h2, h3, h4, h5,
+.section-title h2,
+.hero__text h2 {
+    font-family: var(--font-baslik);
+}
+
+
+/* ---------------------------------------------------------
+   3. LOGO (resim yerine yazı logo)
+   --------------------------------------------------------- */
+.elara-logo {
+    font-family: var(--font-baslik);
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--elara-koyu);
+    line-height: 1;
+}
+
+.elara-logo span {
+    color: var(--elara-pudra);
+}
+
+.elara-logo:hover {
+    color: var(--elara-gul);
+}
+
+/* Footer koyu zeminde: koyu gül okunmaz, açık pudra kullanıyoruz */
+.footer__copyright__text p i,
+.footer__copyright__text p a {
+    color: var(--elara-pudra);
+}
+
+/* Footer koyu zeminde olduğu için logo açık renk */
+.footer .elara-logo {
+    color: #ffffff;
+}
+
+
+/* ---------------------------------------------------------
+   4. VURGU RENGİ: kırmızı (#e53637) yerine koyu gül
+   Şablonda kırmızının kullanıldığı her seçiciyi ezdik.
+   --------------------------------------------------------- */
+.section-title span,
+.hero__text h6,
+.categories__deal__countdown span,
+.instagram__text h3,
+.product__item__text a,
+.testimonial__text span,
+.cart__total ul li span,
+.checkout__input p span,
+.checkout__total__all li span,
+.blog__details__quote h6 {
+    color: var(--elara-gul);
+}
+
+.header__menu ul li a:after,
+.banner__item:hover .banner__item__text a:after,
+.blog__item:hover a::after,
+.blog__details__quote i {
+    background: var(--elara-pudra);
+}
+
+.product__details__tab .nav-tabs .nav-item .nav-link.active {
+    border-bottom-color: var(--elara-pudra);
+}
+
+.checkout__input__checkbox label input:checked ~ .checkmark {
+    border-color: var(--elara-gul);
+}
+
+.checkout__input__checkbox label .checkmark:after {
+    border-color: var(--elara-gul);
+}
+
+
+/* ---------------------------------------------------------
+   5. KOYU ALANLAR: siyah (#111) yerine koyu mürdüm
+   Saf siyah kadın modası sitesi için sert duruyor,
+   pembe ile uyumlu daha sıcak bir koyu ton kullanıyoruz.
+   --------------------------------------------------------- */
+.header__menu ul li .dropdown,
+.hot__deal__sticker,
+.product__item.sale .product__item__pic .label,
+.product__item__pic .product__hover li span,
+.product__item__pic .product__hover li span:after,
+.shop__sidebar__size label.active,
+.shop__sidebar__tags a:hover,
+.product__details__option__size label.active,
+.continue__btn.update__btn a,
+.cart__discount form button,
+.banner__item__text a:after,
+.blog__item__text a:after,
+.footer {
+    background: var(--elara-koyu);
+}
+
+#preloder,
+.search-model {
+    background: var(--elara-koyu);
+}
+
+/* ---------------------------------------------------------
+   5b. BUTONLAR: pudra pembe zemin, koyu yazı.
+   Üzerine gelince koyulaşır (mikro animasyon).
+   Koyu yazı + pudra zemin kontrastı 5.86:1 (okunabilir).
+   --------------------------------------------------------- */
+.primary-btn,
+.site-btn {
+    background: var(--elara-pudra);
+    color: var(--elara-koyu);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.primary-btn:hover,
+.site-btn:hover {
+    background: var(--elara-koyu);
+    color: #ffffff;
+}
+
+
+/* ---------------------------------------------------------
+   5c. ÜST ŞERİT: siyah yerine pudra pembe
+   --------------------------------------------------------- */
+.header__top {
+    background: var(--elara-pudra);
+}
+
+.header__top__left p,
+.header__top__links a,
+.header__top__hover span {
+    color: var(--elara-koyu);
+}
+
+
+/* ---------------------------------------------------------
+   5d. SLIDER (HERO) ARKA PLANI: gri yerine açık pembe
+   Şablonun slider görselleri gri zeminli. "multiply" karışım
+   modu görseli pembe renkle çarparak gri alanları pembeye
+   çevirir; böylece görsel düzenlemeden renk değiştiririz.
+   --------------------------------------------------------- */
+.hero__items {
+    background-color: var(--elara-pudra-acik);
+    background-blend-mode: multiply;
+}
+
+
+/* ---------------------------------------------------------
+   6. AÇIK ZEMİNLER: gri-bej (#f3f2ee) yerine krem
+   --------------------------------------------------------- */
+body,
+.header,
+.categories,
+.product__details__pic,
+.breadcrumb-option,
+.testimonial,
+.cart__total,
+.checkout__order,
+.blog-hero,
+.blog__details__quote,
+.shopping__cart__table table tbody tr td.cart__close i {
+    background: var(--elara-krem);
+}
+
+
+/* ---------------------------------------------------------
+   7. ERİŞİLEBİLİRLİK: klavye ile gezinirken odak çerçevesi
+   Tab tuşuyla gezinen kullanıcı hangi öğede olduğunu görsün.
+   --------------------------------------------------------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--elara-gul);
+    outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------
+   8. HEADER VE MENÜ (3. adım)
+   Şablonda menü logo ile ikonların arasına sıkışıktı ve
+   5 başlık içindi. Bizim 8 başlığımız var, bu yüzden menüyü
+   logonun altında, tam genişlikte ayrı bir satıra aldık.
+   --------------------------------------------------------- */
+.header__logo {
+    padding: 22px 0;
+}
+
+.header__nav__option {
+    padding: 22px 0;
+}
+
+/* Menü satırı: üstünde ince bir çizgi ile logodan ayrılır */
+.elara-menu-row {
+    border-top: 1px solid var(--elara-pudra-acik);
+}
+
+.elara-menu-row .header__menu {
+    padding: 14px 0;
+}
+
+.elara-menu-row .header__menu ul li {
+    margin-right: 34px;
+}
+
+.elara-menu-row .header__menu ul li:last-child {
+    margin-right: 0;
+}
+
+.elara-menu-row .header__menu ul li a {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--elara-koyu);
+    letter-spacing: 0.3px;
+}
+
+.elara-menu-row .header__menu ul li a .fa {
+    font-size: 13px;
+    margin-left: 2px;
+}
+
+/* Açılır alt menü */
+.elara-menu-row .header__menu ul li .dropdown {
+    width: 210px;
+    top: 46px;
+    padding: 10px 0;
+    box-shadow: 0 10px 25px rgba(74, 59, 63, 0.15);
+}
+
+.elara-menu-row .header__menu ul li:hover .dropdown,
+.elara-menu-row .header__menu ul li:focus-within .dropdown {
+    /* focus-within: klavyeyle Tab tuşuyla gelindiğinde de alt menü açılır
+       (erişilebilirlik). Şablonda sadece fare ile açılıyordu. */
+    top: 30px;
+    opacity: 1;
+    visibility: visible;
+}
+
+.elara-menu-row .header__menu ul li .dropdown li a {
+    color: #ffffff;
+    font-weight: 400;
+    font-size: 14px;
+    padding: 7px 22px;
+    transition: background 0.2s ease, padding-left 0.2s ease;
+}
+
+.elara-menu-row .header__menu ul li .dropdown li a:hover {
+    background: rgba(232, 180, 184, 0.2);
+    padding-left: 28px;   /* küçük kayma efekti (mikro animasyon) */
+}
+
+/* Orta boy ekran (992-1199px): aralıkları biraz daralt */
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
+    .elara-menu-row .header__menu ul li {
+        margin-right: 22px;
+    }
+}
+
+/* Tablet ve mobil (991px ve altı): 8 başlık sığmaz,
+   menü satırını gizle ve hamburger menüyü göster */
+@media only screen and (max-width: 991px) {
+    .elara-menu-row {
+        display: none;
+    }
+    .canvas__open {
+        display: block;
+    }
+    .header__nav__option {
+        display: none;
+    }
+}
+
+/* Mobil menüde (SlickNav) kendi ok simgesini kullanıyor,
+   bizim eklediğimiz ok simgesini orada gizliyoruz */
+.slicknav_nav .fa-angle-down {
+    display: none;
+}
+
+/* Mobil açılır menü paneli de krem renginde olsun */
+.offcanvas-menu-wrapper {
+    background: var(--elara-krem);
+}
+
+
+/* ---------------------------------------------------------
+   9. ANA SAYFA (4. adım)
+   --------------------------------------------------------- */
+
+/* Slider başlığı link oldu; görünümü bozulmasın */
+.elara-hero-link {
+    color: inherit;
+}
+
+.elara-hero-link:hover {
+    color: var(--elara-gul);
+}
+
+/* Ürün adı link. Şablonda ".product__item__text a" kuralı kartın
+   içindeki TÜM linkleri gizliyor (sadece "sepete ekle" için yazılmış).
+   Ürün adımız da link olduğu için bu kuralı onun için geri alıyoruz. */
+.product__item__text a.elara-urun-adi {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+}
+
+/* İndirimli ürünlerde eski fiyat üstü çizili */
+.elara-eski-fiyat {
+    font-size: 14px;
+    font-weight: 400;
+    color: #9a9a9a;
+    text-decoration: line-through;
+    margin-left: 6px;
+}
+
+/* Ürün görseline gelince hafif büyüme (mikro animasyon) */
+.product__item__pic {
+    transition: transform 0.4s ease;
+}
+
+.product__item:hover .product__item__pic {
+    transform: scale(1.03);
+}
+
+
+/* ---------------------------------------------------------
+   10. DUYURULAR LİSTESİ VE MODAL
+   --------------------------------------------------------- */
+.elara-duyurular {
+    background: var(--elara-krem);
+}
+
+.elara-duyuru-listesi {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 40px;
+}
+
+.elara-duyuru-listesi li {
+    margin-bottom: 14px;
+}
+
+/* Her duyuru bir buton: klavyeyle de seçilebilir (erişilebilirlik) */
+.elara-duyuru {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 22px;
+    padding: 18px 24px;
+    text-align: left;
+    background: #ffffff;
+    border: 1px solid var(--elara-pudra-acik);
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.elara-duyuru:hover {
+    transform: translateY(-3px);
+    border-color: var(--elara-pudra);
+    box-shadow: 0 10px 25px rgba(74, 59, 63, 0.10);
+}
+
+/* Soldaki tarih kutusu */
+.elara-duyuru__tarih {
+    flex: 0 0 64px;
+    height: 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--elara-pudra-acik);
+    color: var(--elara-koyu);
+}
+
+.elara-duyuru__tarih strong {
+    font-family: var(--font-baslik);
+    font-size: 24px;
+    line-height: 1;
+}
+
+.elara-duyuru__tarih small {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.elara-duyuru__govde {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.elara-duyuru__baslik {
+    font-family: var(--font-baslik);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--elara-koyu);
+    margin: 4px 0;
+}
+
+.elara-duyuru__ozet {
+    font-size: 14px;
+    color: var(--elara-yazi);
+}
+
+.elara-duyuru__ekler {
+    color: var(--elara-gul);
+    font-size: 18px;
+    white-space: nowrap;
+}
+
+/* Duyuru türü etiketi; türe göre farklı renk */
+.elara-duyuru__tur {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 10px;
+    background: var(--elara-koyu);
+    color: #ffffff;
+}
+
+.elara-tur-kampanya { background: var(--elara-gul); }
+.elara-tur-firsat   { background: #8A6A3D; }
+.elara-tur-duyuru   { background: var(--elara-koyu); }
+
+/* Modal pencere */
+.elara-modal {
+    border: none;
+    border-radius: 0;
+    border-top: 5px solid var(--elara-pudra);
+}
+
+.elara-modal .modal-header {
+    border-bottom-color: var(--elara-pudra-acik);
+    padding: 24px 28px 16px;
+}
+
+.elara-modal .modal-title {
+    font-family: var(--font-baslik);
+    color: var(--elara-koyu);
+    margin: 8px 0 4px;
+}
+
+.elara-modal .modal-body {
+    padding: 24px 28px;
+    line-height: 1.8;
+}
+
+.elara-modal .modal-footer {
+    border-top: none;
+    padding: 0 28px 24px;
+}
+
+.elara-ekler h6 {
+    margin: 10px 0 12px;
+    font-weight: 700;
+    color: var(--elara-koyu);
+}
+
+.elara-ek {
+    display: inline-block;
+    margin: 0 10px 10px 0;
+    padding: 8px 16px;
+    border: 1px solid var(--elara-pudra);
+    color: var(--elara-koyu);
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+
+.elara-ek:hover {
+    background: var(--elara-pudra-acik);
+    color: var(--elara-koyu);
+}
+
+.elara-ek .fa {
+    color: var(--elara-gul);
+    margin-right: 4px;
+}
+
+/* Telefonda duyuru satırı alt alta dizilsin */
+@media only screen and (max-width: 575px) {
+    .elara-duyuru {
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 16px;
+    }
+    .elara-duyuru__ekler {
+        width: 100%;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   11. KADIN ÜRÜN GÖRSELLERİ İÇİN DÜZENLEMELER
+   Şablonun görselleri kare ve gri zeminliydi; bizim ürün
+   fotoğraflarımız dikey ve çoğu beyaz zeminli. Bu yüzden
+   görselleri kırpmak yerine kutuya sığdırıyoruz (contain).
+   --------------------------------------------------------- */
+
+/* Slider: solda yazı, sağda ürün görseli */
+.hero__items.elara-hero {
+    height: auto;
+    min-height: 640px;
+    padding: 60px 0;
+    display: flex;
+    align-items: center;
+    background: var(--elara-pudra-acik);
+}
+
+.hero__items.elara-hero > .container {
+    width: 100%;
+}
+
+.elara-hero-fiyat {
+    font-family: var(--font-baslik);
+    font-size: 26px !important;
+    font-weight: 700;
+    color: var(--elara-gul) !important;
+}
+
+/* Ürün görseli bir dairenin içinde. Görsel dairenin arka planı
+   olarak verilir ve kırpılmadan sığdırılır. Dairenin rengi,
+   fotoğrafın kendi zemin rengidir (veri dosyasındaki "zemin"),
+   böylece fotoğrafın kenarları görünmez. */
+.elara-hero-gorsel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 520px;
+}
+
+.elara-hero-daire {
+    display: block;
+    width: 470px;
+    height: 470px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    background-size: auto 96%;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: 10px solid #ffffff;
+    box-shadow: 0 30px 60px rgba(163, 83, 106, 0.18);
+    transform: scale(0.9);
+    opacity: 0;
+    transition: transform 1s ease, opacity 1s ease;
+}
+
+/* Aktif slayt gelince daire hafifçe büyüyerek belirir (animasyon) */
+.hero__slider.owl-carousel .owl-item.active .elara-hero-daire {
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* Ürün kartları: dikey ürün fotoğraflarına uygun, uzun kart.
+   "cover" görseli kutuyu dolduracak şekilde ölçekler. */
+.product__item__pic {
+    height: 360px;
+    background-color: #ffffff;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* Banner görselleri */
+.banner__item__pic img {
+    background: #ffffff;
+    object-fit: contain;
+    height: 440px;
+}
+
+.banner__item--middle .banner__item__pic img {
+    height: 520px;
+}
+
+/* Haftanın fırsatı görseli */
+.categories__hot__deal img {
+    max-height: 420px;
+    mix-blend-mode: multiply;
+}
+
+/* Tablet ve telefonda slider */
+@media only screen and (max-width: 991px) {
+    .hero__items.elara-hero {
+        min-height: 0;
+        padding: 50px 0 40px;
+    }
+    .elara-hero-gorsel {
+        height: 340px;
+        margin-top: 20px;
+    }
+    .elara-hero-daire {
+        width: 310px;
+        height: 310px;
+    }
+}
+
+@media only screen and (max-width: 767px) {
+    .hero__text h2 {
+        font-size: 34px;
+        line-height: 42px;
+    }
+    .hero__slider.owl-carousel .owl-nav {
+        display: none;   /* telefonda oklar butonun üstüne biniyordu; kaydırma ile geçilir */
+    }
+}
+
+
+/* ---------------------------------------------------------
+   12. ÜRÜNLER SAYFASI (shop.html)
+   --------------------------------------------------------- */
+.shop__sidebar__categories ul li a.aktif,
+.shop__sidebar__price ul li a.aktif {
+    color: var(--elara-gul);
+    font-weight: 700;
+}
+
+.shop__sidebar__categories ul {
+    padding-left: 0;
+}
+
+.shop__sidebar__tags a:hover {
+    color: #ffffff;
+}
+
+.elara-bos {
+    padding: 60px 0;
+}
+
+.elara-bos h5 {
+    margin-bottom: 25px;
+}
+
+
+/* ---------------------------------------------------------
+   13. ÜRÜN DETAY SAYFASI (shop-details.html)
+   --------------------------------------------------------- */
+.elara-detay {
+    padding-top: 40px;
+}
+
+.elara-detay__yol {
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+/* Galeri: büyük görsel + küçük resimler */
+.elara-galeri__buyuk {
+    position: relative;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 560px;
+    overflow: hidden;
+}
+
+.elara-galeri__buyuk img {
+    max-width: 100%;
+    max-height: 100%;
+    transition: transform 0.5s ease;
+}
+
+/* Fareyle üzerine gelince görsel yakınlaşır (mikro animasyon) */
+.elara-galeri__buyuk:hover img {
+    transform: scale(1.08);
+}
+
+.elara-galeri__etiket {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 1;
+    background: var(--elara-gul);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+}
+
+.elara-galeri__kucukler {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.elara-kucuk {
+    width: 96px;
+    height: 96px;
+    padding: 4px;
+    background: #ffffff;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.elara-kucuk img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.elara-kucuk.aktif,
+.elara-kucuk:hover {
+    border-color: var(--elara-pudra);
+}
+
+/* Ürün bilgileri */
+.elara-detay__bilgi {
+    text-align: left;
+    padding-left: 20px;
+}
+
+.elara-detay__kategori {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--elara-gul);
+    margin-bottom: 10px;
+}
+
+.elara-detay__bilgi h1 {
+    font-size: 36px;
+    color: var(--elara-koyu);
+    margin-bottom: 12px;
+}
+
+.elara-detay__bilgi .rating span {
+    color: var(--elara-yazi);
+    font-size: 14px;
+    margin-left: 6px;
+}
+
+.elara-detay__bilgi h3 {
+    color: var(--elara-koyu);
+    margin: 18px 0;
+}
+
+/* Beden ve renk seçimi */
+.elara-secim {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.elara-secim > span {
+    font-weight: 700;
+    color: var(--elara-koyu);
+    min-width: 70px;
+}
+
+.elara-secim__kutu {
+    position: relative;   /* gizli radio butonu kutunun içinde kalsın */
+    display: inline-block !important;
+    margin: 0 !important;
+    cursor: pointer;
+}
+
+.elara-secim__kutu input {
+    position: absolute;
+    opacity: 0;
+}
+
+.elara-secim__kutu span {
+    display: inline-block;
+    min-width: 44px;
+    padding: 7px 12px;
+    text-align: center;
+    font-size: 14px;
+    border: 1px solid #dcd3d0;
+    background: #ffffff;
+    transition: all 0.2s ease;
+}
+
+.elara-secim__kutu input:checked + span {
+    background: var(--elara-koyu);
+    border-color: var(--elara-koyu);
+    color: #ffffff;
+}
+
+.elara-secim__kutu input:focus-visible + span {
+    outline: 2px solid var(--elara-gul);
+    outline-offset: 2px;
+}
+
+/* Adet ve sepete ekle */
+.elara-sepet {
+    display: flex;
+    gap: 14px;
+    margin: 28px 0 24px;
+}
+
+.elara-adet {
+    display: flex;
+    border: 1px solid #dcd3d0;
+    background: #ffffff;
+}
+
+.elara-adet button {
+    width: 42px;
+    border: none;
+    background: none;
+    font-size: 18px;
+    color: var(--elara-koyu);
+    cursor: pointer;
+}
+
+.elara-adet input {
+    width: 46px;
+    border: none;
+    text-align: center;
+    font-weight: 700;
+    -moz-appearance: textfield;
+        appearance: textfield;
+}
+
+.elara-adet input::-webkit-outer-spin-button,
+.elara-adet input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+}
+
+.elara-sepet .primary-btn {
+    border: none;
+    cursor: pointer;
+    flex: 1;
+    max-width: 260px;
+}
+
+.elara-guvence {
+    list-style: none;
+    padding: 20px 0 0;
+    margin: 0;
+    border-top: 1px solid var(--elara-pudra-acik);
+}
+
+.elara-guvence li {
+    font-size: 14px;
+    color: var(--elara-yazi);
+    margin-bottom: 8px;
+}
+
+.elara-guvence .fa {
+    color: var(--elara-gul);
+    width: 22px;
+}
+
+.elara-detay .product__details__tab {
+    margin-top: 60px;
+}
+
+.elara-ozellik-tablosu {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #ffffff;
+}
+
+.elara-ozellik-tablosu th {
+    width: 40%;
+    color: var(--elara-koyu);
+}
+
+/* Bilgi mesajı (sepete eklendi vb.) */
+.elara-bildirim {
+    position: fixed;
+    left: 50%;
+    bottom: 30px;
+    z-index: 9999;
+    transform: translate(-50%, 30px);
+    opacity: 0;
+    background: var(--elara-koyu);
+    color: #ffffff;
+    padding: 14px 26px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: all 0.4s ease;
+}
+
+.elara-bildirim.gorunur {
+    transform: translate(-50%, 0);
+    opacity: 1;
+}
+
+.elara-bildirim .fa {
+    color: var(--elara-pudra);
+    margin-right: 6px;
+}
+
+@media only screen and (max-width: 991px) {
+    .elara-galeri__buyuk {
+        height: 420px;
+    }
+    .elara-detay__bilgi {
+        padding-left: 0;
+        margin-top: 30px;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   14. YILDIZ PUANLARI
+   Şablonda yıldızların rengi puana göre değil, ürünün indirimli
+   olup olmamasına göre belirleniyordu ve yıldızlar üst üste
+   biniyordu (margin-right: -5px). Burada dolu yıldız (fa-star)
+   altın rengi, boş yıldız (fa-star-o) açık gri oluyor.
+   --------------------------------------------------------- */
+.rating i,
+.product__item__text .rating i,
+.product__item.sale .product__item__text .rating i,
+.product__item.sale .product__item__text .rating i:nth-last-child(1),
+.product__details__text .rating i {
+    margin-right: 2px;
+    font-size: 15px;
+}
+
+.rating i.fa-star,
+.product__item__text .rating i.fa-star,
+.product__item.sale .product__item__text .rating i.fa-star,
+.product__item.sale .product__item__text .rating i.fa-star:nth-last-child(1),
+.product__details__text .rating i.fa-star {
+    color: #E0A43B;
+}
+
+.rating i.fa-star-o,
+.product__item__text .rating i.fa-star-o,
+.product__item.sale .product__item__text .rating i.fa-star-o,
+.product__item.sale .product__item__text .rating i.fa-star-o:nth-last-child(1),
+.product__details__text .rating i.fa-star-o {
+    color: #d6cfcc;
+}
+
+
+/* ---------------------------------------------------------
+   15. İÇERİK SAYFALARI (Hakkımızda, Misyon-Vizyon, Birimlerimiz)
+   --------------------------------------------------------- */
+.elara-krem-zemin {
+    background: var(--elara-krem);
+}
+
+/* Krem zeminli sayfada beyaz bölümler öne çıksın */
+.elara-hikaye,
+.elara-sss-alan {
+    background: transparent;
+}
+
+.elara-ust-baslik {
+    display: inline-block;
+    color: var(--elara-gul);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.elara-giris {
+    max-width: 720px;
+    margin: -20px auto 45px;
+    text-align: center;
+}
+
+.elara-alt-baslik {
+    font-family: var(--font-baslik);
+    color: var(--elara-koyu);
+    margin-bottom: 25px;
+}
+
+/* Hakkımızda: hikaye ve görsel kolajı */
+.elara-hikaye__metin h2 {
+    color: var(--elara-koyu);
+    font-size: 38px;
+    line-height: 1.25;
+    margin-bottom: 25px;
+}
+
+.elara-hikaye__metin p {
+    margin-bottom: 18px;
+}
+
+.elara-hikaye__metin .primary-btn {
+    margin-top: 10px;
+}
+
+.elara-kolaj {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.elara-kolaj__oge {
+    height: 250px;
+    background-color: #ffffff;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.4s ease;
+}
+
+.elara-kolaj__oge:nth-child(2),
+.elara-kolaj__oge:nth-child(4) {
+    transform: translateY(30px);   /* basamaklı görünüm */
+}
+
+/* İkonlu özellik kutuları */
+.elara-ozellik {
+    background: #ffffff;
+    padding: 36px 28px;
+    text-align: center;
+    height: calc(100% - 30px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.elara-ozellik:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(74, 59, 63, 0.10);
+}
+
+.elara-ozellik .fa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--elara-pudra-acik);
+    color: var(--elara-gul);
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.elara-ozellik h4 {
+    font-size: 20px;
+    color: var(--elara-koyu);
+}
+
+/* Zaman çizelgesi */
+.elara-zaman {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    position: relative;
+}
+
+.elara-zaman::before {
+    content: "";
+    position: absolute;
+    left: 44px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background: var(--elara-pudra);
+}
+
+.elara-zaman li {
+    position: relative;
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+.elara-zaman__yil {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 90px;
+    padding: 8px 0;
+    text-align: center;
+    background: var(--elara-koyu);
+    color: #ffffff;
+    font-family: var(--font-baslik);
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.elara-zaman h5 {
+    font-weight: 700;
+    color: var(--elara-koyu);
+    margin: 6px 0 6px;
+}
+
+.elara-zaman p {
+    margin: 0;
+}
+
+/* İsim baş harfli avatarlar (gerçek kişi fotoğrafı yerine) */
+.elara-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--elara-pudra);
+    color: var(--elara-koyu);
+    font-family: var(--font-baslik);
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.elara-avatar--buyuk {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 22px;
+    font-size: 44px;
+    border: 6px solid #ffffff;
+    box-shadow: 0 10px 25px rgba(163, 83, 106, 0.15);
+}
+
+.elara-ekip {
+    text-align: center;
+}
+
+.testimonial__pic {
+    background-color: #ffffff;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+/* Misyon-Vizyon kartları */
+.elara-mv-kart {
+    background: #ffffff;
+    padding: 50px 44px;
+    height: 100%;
+    border-top: 5px solid var(--elara-pudra);
+}
+
+.elara-mv-kart h3 {
+    color: var(--elara-koyu);
+    font-size: 28px;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.elara-mv-kart--koyu {
+    background: var(--elara-koyu);
+    border-top-color: var(--elara-gul);
+}
+
+.elara-mv-kart--koyu h3,
+.elara-mv-kart--koyu p {
+    color: #ffffff;
+}
+
+.elara-mv-kart--koyu .elara-ust-baslik {
+    color: var(--elara-pudra);
+}
+
+.elara-mv-kart__ikon {
+    font-size: 34px;
+    color: var(--elara-pudra);
+    margin-bottom: 14px;
+}
+
+/* Mağaza kartları */
+.elara-magaza-kart {
+    background: #ffffff;
+    padding: 34px 36px;
+    margin-bottom: 30px;
+    border-left: 4px solid var(--elara-pudra);
+    transition: box-shadow 0.3s ease;
+}
+
+.elara-magaza-kart:hover {
+    box-shadow: 0 14px 30px rgba(74, 59, 63, 0.10);
+}
+
+.elara-magaza-kart__etiket {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--elara-gul);
+}
+
+.elara-magaza-kart h4 {
+    color: var(--elara-koyu);
+    margin: 8px 0 18px;
+}
+
+.elara-magaza-kart ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px;
+}
+
+.elara-magaza-kart li {
+    margin-bottom: 10px;
+    color: var(--elara-yazi);
+    font-size: 15px;
+}
+
+.elara-magaza-kart li .fa {
+    width: 22px;
+    color: var(--elara-gul);
+}
+
+.elara-magaza-kart li a {
+    color: var(--elara-yazi);
+}
+
+.elara-link-ok {
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--elara-koyu);
+}
+
+.elara-link-ok:hover {
+    color: var(--elara-gul);
+}
+
+/* Müşteri hizmetleri kanalları */
+.elara-kanal {
+    background: #ffffff;
+    text-align: center;
+    padding: 34px 20px;
+    margin-bottom: 30px;
+}
+
+.elara-kanal .fa {
+    font-size: 30px;
+    color: var(--elara-gul);
+    margin-bottom: 14px;
+}
+
+.elara-kanal h5 {
+    font-weight: 700;
+    color: var(--elara-koyu);
+    margin-bottom: 8px;
+}
+
+.elara-kanal p {
+    margin-bottom: 4px;
+    font-size: 18px;
+}
+
+.elara-kanal p a {
+    color: var(--elara-koyu);
+    font-weight: 700;
+}
+
+.elara-sss-alan {
+    margin-top: 40px;
+}
+
+/* SSS akordeonu */
+.elara-sss .card {
+    border: none;
+    border-radius: 0;
+    margin-bottom: 10px;
+    background: #ffffff;
+}
+
+.elara-sss .card-heading a {
+    display: block;
+    padding: 18px 50px 18px 24px;
+    font-weight: 700;
+    color: var(--elara-koyu);
+    cursor: pointer;
+    position: relative;
+}
+
+.elara-sss .card-heading a::after {
+    content: "+";
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 22px;
+    color: var(--elara-gul);
+    transition: transform 0.3s ease;
+}
+
+.elara-sss .card-heading a[aria-expanded="true"]::after {
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.elara-sss .card-body {
+    padding: 0 24px 18px;
+}
+
+/* Form kartı (Kurumsal satış, iletişim) */
+.elara-form-kart {
+    background: #ffffff;
+    padding: 44px;
+    margin-top: 30px;
+}
+
+.elara-form label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--elara-koyu);
+    margin-bottom: 6px;
+}
+
+.elara-form input:not([type="radio"]),
+.elara-form textarea,
+.elara-form .nice-select {
+    width: 100%;
+    border: 1px solid #e1d8d5;
+    padding: 0 14px;
+    height: 48px;
+    margin-bottom: 20px;
+    font-size: 15px;
+    color: var(--elara-koyu);
+    background: #ffffff;
+    border-radius: 0;
+}
+
+.elara-form textarea {
+    height: auto;
+    padding: 12px 14px;
+    resize: vertical;
+}
+
+.elara-form .nice-select {
+    line-height: 46px;
+    float: none;
+}
+
+.elara-form .nice-select .list {
+    width: 100%;
+}
+
+.elara-form input:not([type="radio"]):focus,
+.elara-form textarea:focus {
+    border-color: var(--elara-pudra);
+    outline: none;
+}
+
+@media only screen and (max-width: 991px) {
+    .elara-kolaj {
+        margin-top: 40px;
+    }
+    .elara-mv-kart {
+        margin-bottom: 30px;
+        height: auto;
+    }
+}
+
+@media only screen and (max-width: 575px) {
+    .elara-kolaj__oge {
+        height: 170px;
+    }
+    .elara-form-kart {
+        padding: 28px 20px;
+    }
+    .elara-zaman::before {
+        left: 34px;
+    }
+    .elara-zaman__yil {
+        flex-basis: 70px;
+        font-size: 15px;
+    }
+    .elara-zaman li {
+        gap: 16px;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   16. İLETİŞİM SAYFASI VE FOOTER
+   --------------------------------------------------------- */
+.elara-harita iframe {
+    width: 100%;
+    display: block;
+}
+
+.elara-iletisim-listesi {
+    list-style: none;
+    padding: 0;
+}
+
+.elara-iletisim-listesi li {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.elara-iletisim-listesi .fa {
+    flex: 0 0 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--elara-pudra-acik);
+    color: var(--elara-gul);
+    font-size: 20px;
+}
+
+.elara-iletisim-listesi h4 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--elara-koyu);
+    margin-bottom: 4px;
+}
+
+.elara-iletisim-listesi p,
+.elara-iletisim-listesi a {
+    color: var(--elara-yazi);
+    margin: 0;
+}
+
+.contact .elara-form-kart {
+    margin-top: 0;
+}
+
+.elara-etiket {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--elara-koyu);
+    margin-bottom: 8px;
+}
+
+.elara-secim--form {
+    margin-bottom: 20px;
+}
+
+.elara-secim--form .elara-secim__kutu span {
+    padding: 9px 18px;
+}
+
+.elara-sayac {
+    display: block;
+    text-align: right;
+    margin: -14px 0 16px;
+    color: #9a8f8c;
+}
+
+.elara-form-hata {
+    display: none;
+    background: #fbeaea;
+    border-left: 4px solid #b3261e;
+    color: #8a1c16;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.elara-form .site-btn .fa {
+    margin-right: 6px;
+}
+
+/* Footer */
+.footer p,
+.footer__widget ul li a,
+.elara-footer-iletisim li {
+    color: #d9cfcc;
+}
+
+.footer__widget ul li a:hover,
+.elara-footer-iletisim a:hover {
+    color: var(--elara-pudra);
+}
+
+.footer__widget h6 {
+    color: #ffffff;
+}
+
+.elara-footer-iletisim {
+    list-style: none;
+    padding: 0;
+}
+
+.footer__widget ul.elara-footer-iletisim li {
+    display: flex;
+    gap: 12px;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.elara-footer-iletisim li .fa {
+    color: var(--elara-pudra);
+    width: 16px;
+    margin-top: 5px;
+}
+
+.elara-footer-iletisim a {
+    color: #d9cfcc;
+}
+
+.elara-sosyal {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.elara-sosyal a {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(232, 180, 184, 0.5);
+    color: #ffffff;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.elara-sosyal a:hover {
+    background: var(--elara-pudra);
+    color: var(--elara-koyu);
+}
+
+.elara-tasarimci {
+    margin-bottom: 8px !important;
+    color: #ffffff !important;
+    font-size: 15px;
+}
+
+.elara-tasarimci strong {
+    color: var(--elara-pudra);
+}
+
+
+/* ---------------------------------------------------------
+   17. SAYILARLA ELARA (istatistik sayfası)
+   --------------------------------------------------------- */
+.elara-sayilar-ust {
+    padding-top: 80px;
+}
+
+.elara-sayi-kart {
+    background: #ffffff;
+    text-align: center;
+    padding: 30px 14px 26px;
+    margin-bottom: 24px;
+    border-bottom: 3px solid var(--elara-pudra);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.elara-sayi-kart:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(74, 59, 63, 0.10);
+}
+
+.elara-sayi-kart .fa {
+    font-size: 26px;
+    color: var(--elara-gul);
+    margin-bottom: 12px;
+}
+
+.elara-sayi-kart strong {
+    display: block;
+    font-family: var(--font-baslik);
+    font-size: 38px;
+    line-height: 1.1;
+    color: var(--elara-koyu);
+}
+
+.elara-sayi-kart > span {
+    display: block;
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--elara-yazi);
+}
+
+.elara-grafikler {
+    padding-top: 40px;
+}
+
+.elara-grafik-kart {
+    background: #ffffff;
+    padding: 28px 28px 20px;
+    margin: 0 0 30px;
+}
+
+.elara-grafik-kart figcaption h5 {
+    font-family: var(--font-baslik);
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--elara-koyu);
+    margin-bottom: 4px;
+}
+
+.elara-grafik-kart figcaption p {
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.elara-grafik-alan {
+    position: relative;
+    width: 100%;
+}
+
+.elara-tablo {
+    margin-top: 14px;
+    font-size: 14px;
+}
+
+.elara-tablo summary {
+    cursor: pointer;
+    color: var(--elara-gul);
+    font-weight: 700;
+}
+
+.elara-tablo .table {
+    margin: 12px 0 0;
+}
+
+.elara-tablo th,
+.elara-tablo td {
+    padding: 6px 10px;
+}
+
+.elara-kaynak {
+    text-align: center;
+    font-size: 14px;
+    color: #8f8582;
+}
+
+@media only screen and (max-width: 575px) {
+    .elara-sayi-kart strong {
+        font-size: 28px;
+    }
+    .elara-grafik-kart {
+        padding: 20px 14px 14px;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   18. SEPET VE ÖDEME
+   --------------------------------------------------------- */
+.elara-bildirim a {
+    color: var(--elara-pudra);
+    text-decoration: underline;
+    margin-left: 6px;
+}
+
+.elara-sepet-tablo table {
+    background: #ffffff;
+}
+
+.elara-sepet-tablo thead th {
+    padding: 18px 20px !important;
+}
+
+.elara-sepet-tablo tbody td {
+    padding: 22px 20px !important;
+}
+
+.shopping__cart__table table tbody tr td.product__cart__item .product__cart__item__pic img {
+    width: 80px;
+    height: 100px;
+    object-fit: cover;
+    background: #ffffff;
+}
+
+.product__cart__item__text h6 a {
+    color: var(--elara-koyu);
+}
+
+.product__cart__item__text small {
+    display: block;
+    color: #8f8582;
+    margin-bottom: 4px;
+}
+
+.elara-sepet-tablo .elara-adet {
+    display: inline-flex;
+    height: 42px;
+}
+
+.elara-sepet-tablo .elara-adet input {
+    width: 40px;
+}
+
+.shopping__cart__table table tbody tr td.cart__close button {
+    border: none;
+    background: var(--elara-krem);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: var(--elara-koyu);
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.shopping__cart__table table tbody tr td.cart__close button:hover {
+    background: var(--elara-pudra);
+}
+
+.cart__discount input {
+    background: #ffffff;
+}
+
+.elara-kupon-ipucu {
+    display: block;
+    margin-top: 8px;
+    color: #8f8582;
+}
+
+.cart__total .elara-genel-toplam {
+    font-weight: 700;
+    color: var(--elara-koyu);
+    border-top: 1px solid #e6dcd9;
+    padding-top: 12px;
+}
+
+.elara-kargo-not {
+    font-size: 14px;
+    color: var(--elara-gul);
+}
+
+.cart__total .primary-btn {
+    display: block;
+    text-align: center;
+}
+
+.elara-bos-sepet {
+    padding: 60px 0;
+}
+
+.elara-bos-sepet .fa {
+    font-size: 56px;
+    color: var(--elara-pudra);
+    margin-bottom: 18px;
+}
+
+.elara-bos-sepet .fa-check-circle {
+    color: #4e8a5b;
+}
+
+.elara-bos-sepet h4 {
+    color: var(--elara-koyu);
+    margin-bottom: 10px;
+}
+
+.elara-bos-sepet p {
+    margin-bottom: 26px;
+}
+
+/* Ödeme */
+.checkout__input p label {
+    margin: 0;
+    font-weight: inherit;
+}
+
+.checkout__input input:focus {
+    border-color: var(--elara-pudra);
+    outline: none;
+}
+
+.elara-odeme-yontem {
+    border: none;
+    padding: 0;
+    margin: 10px 0 20px;
+}
+
+.elara-odeme-yontem legend {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--elara-koyu);
+    margin-bottom: 10px;
+}
+
+.elara-odeme-yontem label,
+.elara-onay-kutu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+
+.elara-odeme-yontem input,
+.elara-onay-kutu input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--elara-gul);
+    flex-shrink: 0;
+}
+
+.elara-odeme-yontem small {
+    display: block;
+    color: #8f8582;
+    font-size: 13px;
+}
+
+.elara-onay-kutu {
+    align-items: flex-start;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.checkout__order .site-btn {
+    width: 100%;
+}
+
+
+/* Ürünler sayfası: "Sırala" açılır listesi sağ kenara hizalı açılsın.
+   Sola hizalıyken ekranın dışına taşıp tablette yatay kaydırmaya yol açıyordu. */
+.shop__product__option__right .nice-select .list {
+    left: auto;
+    right: 0;
+    min-width: 220px;
+}

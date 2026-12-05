@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Sayfa İçerikleri | Elara Yönetim Paneli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/font-awesome.min.css">
+    <link rel="stylesheet" href="../css/custom.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body class="elara-admin">
+    <!-- Sol menü -->
+    <aside class="adm-yan" aria-label="Yönetim menüsü">
+        <div class="adm-yan__logo">
+            <a href="panel.html"><span class="elara-logo">Elara<span>.</span></span></a>
+            <small>Yönetim Paneli</small>
+        </div>
+        <nav>
+            <ul class="adm-menu">
+                <li><a href="panel.html"><i class="fa fa-tachometer" aria-hidden="true"></i> Gösterge Paneli</a></li>
+                <li><a href="urunler.html"><i class="fa fa-tags" aria-hidden="true"></i> Ürünler</a></li>
+                <li><a href="duyurular.html"><i class="fa fa-bullhorn" aria-hidden="true"></i> Duyurular</a></li>
+                <li><a href="slider.html"><i class="fa fa-picture-o" aria-hidden="true"></i> Slider</a></li>
+                <li><a href="mesajlar.html"><i class="fa fa-envelope" aria-hidden="true"></i> Şikayet &amp; Öneriler <span class="adm-menu__rozet" id="adm-mesaj-rozet"></span></a></li>
+                <li><a href="sayfalar.html" class="aktif"><i class="fa fa-file-text-o" aria-hidden="true"></i> Sayfa İçerikleri</a></li>
+                <li><a href="birimler.html"><i class="fa fa-building-o" aria-hidden="true"></i> Birimlerimiz</a></li>
+                <li><a href="istatistikler.html"><i class="fa fa-bar-chart" aria-hidden="true"></i> İstatistikler</a></li>
+            </ul>
+        </nav>
+        <div class="adm-yan__alt">
+            <a href="../index.html" target="_blank"><i class="fa fa-external-link"></i> Siteyi Görüntüle</a>
+        </div>
+    </aside>
+
+    <div class="adm-ana">
+        <!-- Üst çubuk -->
+        <header class="adm-ust">
+            <button type="button" class="adm-menu-ac" aria-label="Menüyü aç"><i class="fa fa-bars"></i></button>
+            <h1>Sayfa İçerikleri</h1>
+            <div class="adm-ust__sag">
+                <div class="adm-kullanici">
+                    <span class="elara-avatar">CA</span>
+                    <span class="adm-ust__yazi"><strong>Ceren Alşan</strong><br><small>Yönetici</small></span>
+                </div>
+                <a href="index.html" title="Çıkış yap"><i class="fa fa-sign-out"></i> <span class="adm-ust__yazi">Çıkış</span></a>
+            </div>
+        </header>
+
+        <main class="adm-icerik">
+            <div class="adm-not">
+                <i class="fa fa-info-circle"></i>
+                <div>Hakkımızda, Misyon-Vizyon ve İletişim sayfalarının metinleri. Bu formlar içerik yönetiminin arayüz tasarımıdır: gerçek bir sistemde "Kaydet" ile metin veritabanına yazılır ve sayfa oradan okunur.</div>
+            </div>
+            <div class="row">
+                <div class="col-xl-6">
+                    <form class="adm-kart adm-form adm-demo-form" data-ad="Hakkımızda sayfası">
+                        <div class="adm-kart__baslik"><h3>Hakkımızda</h3><a href="../about.html" target="_blank" class="adm-btn adm-btn--acik adm-btn--kucuk"><i class="fa fa-eye"></i></a></div>
+                        <label for="h-baslik">Sayfa Başlığı</label>
+                        <input type="text" id="h-baslik" value="Nişantaşı'ndaki küçük bir butikten bugünlere">
+                        <label for="h-metin">Hikâyemiz</label>
+                        <textarea id="h-metin" rows="6">Elara, 2019 yılında İstanbul Nişantaşı'nda, kadınların kendilerini hem şık hem rahat hissedebilecekleri parçaları tek bir çatı altında toplama hayaliyle kuruldu.</textarea>
+                        <span class="adm-form__etiket">Kapak Görseli</span>
+                            <div class="adm-yukle" data-ikon="fa-picture-o">
+                                <i class="fa fa-picture-o" aria-hidden="true"></i>
+                                <strong>Görsel Seç</strong>
+                                <span>JPG veya PNG</span>
+                                <input type="file" id="h-gorsel" accept="image/*" aria-label="Görsel Seç">
+                                <ul class="adm-yukle__liste"></ul>
+                            </div>
+                        <button type="submit" class="adm-btn"><i class="fa fa-check"></i> Kaydet</button>
+                    </form>
+                </div>
+                <div class="col-xl-6">
+                    <form class="adm-kart adm-form adm-demo-form" data-ad="Misyon ve vizyon">
+                        <div class="adm-kart__baslik"><h3>Misyon &amp; Vizyon</h3><a href="../misyon-vizyon.html" target="_blank" class="adm-btn adm-btn--acik adm-btn--kucuk"><i class="fa fa-eye"></i></a></div>
+                        <label for="m-misyon">Misyonumuz</label>
+                        <textarea id="m-misyon" rows="4">Kadınlara, günlük hayatlarının her anında kendilerini hem şık hem rahat hissedecekleri; kaliteli, uzun ömürlü ve ulaşılabilir fiyatlı giyim ve aksesuar ürünleri sunmak.</textarea>
+                        <label for="m-vizyon">Vizyonumuz</label>
+                        <textarea id="m-vizyon" rows="4">2030 yılına kadar Türkiye'nin büyük şehirlerinde mağazaları bulunan, kalitesi ve müşteri ilişkileriyle akla ilk gelen kadın moda markası olmak.</textarea>
+                        <button type="submit" class="adm-btn"><i class="fa fa-check"></i> Kaydet</button>
+                    </form>
+                    <form class="adm-kart adm-form adm-demo-form" data-ad="İletişim bilgileri">
+                        <div class="adm-kart__baslik"><h3>İletişim Bilgileri</h3><a href="../contact.html" target="_blank" class="adm-btn adm-btn--acik adm-btn--kucuk"><i class="fa fa-eye"></i></a></div>
+                        <label for="c-adres">Açık Adres</label>
+                        <input type="text" id="c-adres" value="Abdi İpekçi Caddesi No: 18 Kat: 3, 34367 Nişantaşı, Şişli / İstanbul">
+                        <div class="row">
+                            <div class="col-sm-6"><label for="c-tel">Telefon</label><input type="text" id="c-tel" value="0850 555 35 25"></div>
+                            <div class="col-sm-6"><label for="c-eposta">Genel E-posta</label><input type="email" id="c-eposta" value="info@elara.com.tr"></div>
+                        </div>
+                        <label for="c-temsilci">Şikayet/Öneri Formunun Gideceği Adres (Müşteri İlişkileri Temsilcisi)</label>
+                        <input type="email" id="c-temsilci" value="musteriiliskileri@elara.com.tr">
+                        <button type="submit" class="adm-btn"><i class="fa fa-check"></i> Kaydet</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/jquery-3.3.1.min.js"></script>
+    <script src="../js/bootstrap.min.js"></script>
+    <script src="../js/elara-veri.js"></script>
+    <script src="../js/elara.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Ürünler | Elara Yönetim Paneli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/font-awesome.min.css">
+    <link rel="stylesheet" href="../css/custom.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body class="elara-admin">
+    <!-- Sol menü -->
+    <aside class="adm-yan" aria-label="Yönetim menüsü">
+        <div class="adm-yan__logo">
+            <a href="panel.html"><span class="elara-logo">Elara<span>.</span></span></a>
+            <small>Yönetim Paneli</small>
+        </div>
+        <nav>
+            <ul class="adm-menu">
+                <li><a href="panel.html"><i class="fa fa-tachometer" aria-hidden="true"></i> Gösterge Paneli</a></li>
+                <li><a href="urunler.html" class="aktif"><i class="fa fa-tags" aria-hidden="true"></i> Ürünler</a></li>
+                <li><a href="duyurular.html"><i class="fa fa-bullhorn" aria-hidden="true"></i> Duyurular</a></li>
+                <li><a href="slider.html"><i class="fa fa-picture-o" aria-hidden="true"></i> Slider</a></li>
+                <li><a href="mesajlar.html"><i class="fa fa-envelope" aria-hidden="true"></i> Şikayet &amp; Öneriler <span class="adm-menu__rozet" id="adm-mesaj-rozet"></span></a></li>
+                <li><a href="sayfalar.html"><i class="fa fa-file-text-o" aria-hidden="true"></i> Sayfa İçerikleri</a></li>
+                <li><a href="birimler.html"><i class="fa fa-building-o" aria-hidden="true"></i> Birimlerimiz</a></li>
+                <li><a href="istatistikler.html"><i class="fa fa-bar-chart" aria-hidden="true"></i> İstatistikler</a></li>
+            </ul>
+        </nav>
+        <div class="adm-yan__alt">
+            <a href="../index.html" target="_blank"><i class="fa fa-external-link"></i> Siteyi Görüntüle</a>
+        </div>
+    </aside>
+
+    <div class="adm-ana">
+        <!-- Üst çubuk -->
+        <header class="adm-ust">
+            <button type="button" class="adm-menu-ac" aria-label="Menüyü aç"><i class="fa fa-bars"></i></button>
+            <h1>Ürünler</h1>
+            <div class="adm-ust__sag">
+                <div class="adm-kullanici">
+                    <span class="elara-avatar">CA</span>
+                    <span class="adm-ust__yazi"><strong>Ceren Alşan</strong><br><small>Yönetici</small></span>
+                </div>
+                <a href="index.html" title="Çıkış yap"><i class="fa fa-sign-out"></i> <span class="adm-ust__yazi">Çıkış</span></a>
+            </div>
+        </header>
+
+        <main class="adm-icerik">
+            <div class="row">
+                <div class="col-xl-5">
+                    <div class="adm-kart">
+                        <div class="adm-kart__baslik"><h3>Yeni Ürün Ekle</h3></div>
+                        <form id="adm-urun-form" class="adm-form" novalidate>
+                            <div class="adm-form-hata" id="u-hata" role="alert"></div>
+                            <label for="u-ad">Ürün Adı *</label>
+                            <input type="text" id="u-ad" maxlength="60" placeholder="Örn: Kaşe Uzun Kaban">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <label for="u-kategori">Kategori</label>
+                                    <select id="u-kategori"></select>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="u-etiket">Etiket</label>
+                                    <select id="u-etiket">
+                                        <option value="">Yok</option>
+                                        <option>Yeni</option>
+                                        <option>İndirim</option>
+                                    </select>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="u-fiyat">Satış Fiyatı (₺) *</label>
+                                    <input type="number" id="u-fiyat" min="0" step="0.01" placeholder="1299.90">
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="u-eski">Eski Fiyat (₺)</label>
+                                    <input type="number" id="u-eski" min="0" step="0.01" placeholder="İndirimliyse">
+                                </div>
+                            </div>
+                            <label for="u-aciklama">Açıklama</label>
+                            <textarea id="u-aciklama" rows="3"></textarea>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <label for="u-kumas">Kumaş / Malzeme</label>
+                                    <input type="text" id="u-kumas" placeholder="%100 Pamuk">
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="u-renkler">Renkler</label>
+                                    <input type="text" id="u-renkler" placeholder="Siyah, Krem">
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="u-bedenler">Bedenler / Numaralar</label>
+                                    <input type="text" id="u-bedenler" placeholder="S, M, L  veya  36 - 40">
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="u-bakim">Bakım</label>
+                                    <input type="text" id="u-bakim" placeholder="30°C'de yıkama">
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="u-puan">Puan</label>
+                                    <select id="u-puan"><option>5</option><option>4</option><option>3</option></select>
+                                </div>
+                                <div class="col-sm-6" style="padding-top: 32px;">
+                                    <label class="adm-onay"><input type="checkbox" id="u-vitrin"> Ana sayfada göster</label>
+                                </div>
+                            </div>
+                            <span class="adm-form__etiket">Ürün Görselleri *</span>
+                            <div class="adm-yukle" data-ikon="fa-camera">
+                                <i class="fa fa-camera" aria-hidden="true"></i>
+                                <strong>Görsel Seç</strong>
+                                <span>En fazla 4 görsel; ilki ana görsel olur</span>
+                                <input type="file" id="u-gorsel" accept="image/*" multiple aria-label="Görsel Seç">
+                                <ul class="adm-yukle__liste"></ul>
+                            </div>
+                            <div class="adm-onizleme" id="u-onizleme"></div>
+                            <br>
+                            <button type="submit" class="adm-btn"><i class="fa fa-plus"></i> Ürünü Ekle</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-xl-7">
+                    <div class="adm-kart">
+                        <div class="adm-kart__baslik"><h3>Tüm Ürünler</h3><span class="adm-etiket" id="adm-urun-sayi"></span></div>
+                        <div class="adm-tablo-sar">
+                            <table class="adm-tablo">
+                                <thead><tr><th></th><th>Ürün</th><th>Kategori</th><th>Fiyat</th><th>Etiket</th><th>Vitrin</th><th></th></tr></thead>
+                                <tbody id="adm-urun-tablo"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/jquery-3.3.1.min.js"></script>
+    <script src="../js/bootstrap.min.js"></script>
+    <script src="../js/elara-veri.js"></script>
+    <script src="../js/elara.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>

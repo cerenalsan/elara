@@ -1,0 +1,666 @@
+/* =========================================================
+   ELARA YÖNETİM PANELİ - admin.css
+   Sitenin renklerini (custom.css içindeki değişkenler) kullanır.
+   ========================================================= */
+
+body.elara-admin {
+    background: #f6f1ef;
+    font-family: var(--font-govde);
+    color: var(--elara-yazi);
+    margin: 0;
+}
+
+.elara-admin h1, .elara-admin h2, .elara-admin h3, .elara-admin h4, .elara-admin h5 {
+    color: var(--elara-koyu);
+}
+
+/* ---------- Sol menü ---------- */
+.adm-yan {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 250px;
+    background: var(--elara-koyu);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    transition: transform 0.3s ease;
+}
+
+.adm-yan__logo {
+    padding: 26px 28px 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.adm-yan__logo .elara-logo {
+    color: #ffffff;
+    font-size: 28px;
+}
+
+.adm-yan__logo small {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--elara-pudra);
+}
+
+.adm-menu {
+    list-style: none;
+    padding: 18px 0;
+    margin: 0;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.adm-menu a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 28px;
+    color: #d9cfcc;
+    font-size: 15px;
+    border-left: 3px solid transparent;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.adm-menu a .fa {
+    width: 18px;
+    text-align: center;
+}
+
+.adm-menu a:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+}
+
+.adm-menu a.aktif {
+    background: rgba(232, 180, 184, 0.12);
+    color: #ffffff;
+    border-left-color: var(--elara-pudra);
+    font-weight: 700;
+}
+
+.adm-menu__rozet {
+    margin-left: auto;
+    background: var(--elara-gul);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 10px;
+}
+
+.adm-yan__alt {
+    padding: 18px 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 13px;
+}
+
+.adm-yan__alt a {
+    color: var(--elara-pudra);
+}
+
+/* ---------- Üst çubuk ve içerik ---------- */
+.adm-ana {
+    margin-left: 250px;
+    min-height: 100vh;
+}
+
+.adm-ust {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #ffffff;
+    padding: 16px 32px;
+    border-bottom: 1px solid #eee4e1;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.adm-ust h1 {
+    font-family: var(--font-baslik);
+    font-size: 24px;
+    margin: 0;
+}
+
+.adm-ust__sag {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 14px;
+}
+
+.adm-ust__sag a {
+    color: var(--elara-koyu);
+}
+
+.adm-kullanici {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.adm-kullanici .elara-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+}
+
+.adm-menu-ac {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: var(--elara-koyu);
+    cursor: pointer;
+}
+
+.adm-icerik {
+    padding: 30px 32px 60px;
+}
+
+/* ---------- Kartlar ---------- */
+.adm-kart {
+    background: #ffffff;
+    padding: 26px 28px;
+    margin-bottom: 26px;
+    box-shadow: 0 2px 10px rgba(74, 59, 63, 0.04);
+}
+
+.adm-kart__baslik {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.adm-kart__baslik h3 {
+    font-family: var(--font-baslik);
+    font-size: 20px;
+    margin: 0;
+}
+
+.adm-kart__baslik .adm-btn {
+    margin-left: auto;
+}
+
+.adm-aciklama {
+    font-size: 14px;
+    color: #8f8582;
+    margin: -12px 0 20px;
+}
+
+/* İstatistik kartları (gösterge paneli) */
+.adm-stat {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #ffffff;
+    padding: 22px 24px;
+    margin-bottom: 26px;
+    border-left: 4px solid var(--elara-pudra);
+}
+
+.adm-stat .fa {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--elara-pudra-acik);
+    color: var(--elara-gul);
+    font-size: 22px;
+}
+
+.adm-stat strong {
+    display: block;
+    font-family: var(--font-baslik);
+    font-size: 30px;
+    line-height: 1;
+    color: var(--elara-koyu);
+}
+
+.adm-stat span {
+    font-size: 14px;
+}
+
+/* ---------- Butonlar ---------- */
+.adm-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--elara-koyu);
+    color: #ffffff;
+    transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.adm-btn:hover {
+    background: var(--elara-gul);
+    color: #ffffff;
+}
+
+.adm-btn--acik {
+    background: var(--elara-pudra-acik);
+    color: var(--elara-koyu);
+}
+
+.adm-btn--acik:hover {
+    background: var(--elara-pudra);
+    color: var(--elara-koyu);
+}
+
+.adm-btn--sil {
+    background: transparent;
+    color: #b3261e;
+    padding: 6px 10px;
+}
+
+.adm-btn--sil:hover {
+    background: #fbeaea;
+    color: #8a1c16;
+}
+
+.adm-btn--kucuk {
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+/* ---------- Tablolar ---------- */
+.adm-tablo {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.adm-tablo th {
+    text-align: left;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #8f8582;
+    padding: 10px 12px;
+    border-bottom: 2px solid #eee4e1;
+    white-space: nowrap;
+}
+
+.adm-tablo td {
+    min-width: 0;
+    padding: 12px;
+    border-bottom: 1px solid #f2ebe9;
+    vertical-align: middle;
+}
+
+.adm-tablo tr:hover td {
+    background: #fcf8f7;
+}
+
+.adm-tablo__gorsel {
+    width: 48px;
+    height: 60px;
+    object-fit: cover;
+    background: #f3efed;
+}
+
+.adm-tablo-sar {
+    overflow-x: auto;
+}
+
+.adm-etiket {
+    display: inline-block;
+    padding: 2px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--elara-pudra-acik);
+    color: var(--elara-koyu);
+    white-space: nowrap;
+}
+
+.adm-etiket--koyu {
+    background: var(--elara-koyu);
+    color: #ffffff;
+}
+
+.adm-etiket--yeni {
+    background: var(--elara-gul);
+    color: #ffffff;
+}
+
+/* ---------- Formlar ---------- */
+.adm-form label,
+.adm-form .adm-form__etiket {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--elara-koyu);
+    margin-bottom: 6px;
+}
+
+.adm-form input[type="text"],
+.adm-form input[type="number"],
+.adm-form input[type="date"],
+.adm-form input[type="email"],
+.adm-form input[type="password"],
+.adm-form select,
+.adm-form textarea {
+    width: 100%;
+    border: 1px solid #e1d8d5;
+    background: #ffffff;
+    padding: 10px 14px;
+    font-size: 15px;
+    color: var(--elara-koyu);
+    margin-bottom: 18px;
+    border-radius: 0;
+}
+
+.adm-form input:focus,
+.adm-form select:focus,
+.adm-form textarea:focus {
+    border-color: var(--elara-pudra);
+    outline: 2px solid var(--elara-pudra-acik);
+}
+
+.adm-form small {
+    display: block;
+    margin: -12px 0 16px;
+    color: #8f8582;
+    font-size: 12px;
+}
+
+.adm-onay {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    font-weight: 400 !important;
+    margin-bottom: 18px !important;
+    cursor: pointer;
+}
+
+.adm-onay input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--elara-gul);
+}
+
+/* Dosya yükleme alanları (PDF, Word, resim) */
+.adm-yukle {
+    position: relative;
+    border: 2px dashed #e1d8d5;
+    background: #fcf8f7;
+    padding: 22px 16px;
+    text-align: center;
+    margin-bottom: 18px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.adm-yukle:hover,
+.adm-yukle.surukle {
+    border-color: var(--elara-pudra);
+    background: #ffffff;
+}
+
+.adm-yukle input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+}
+
+.adm-yukle .fa {
+    font-size: 28px;
+    color: var(--elara-gul);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.adm-yukle strong {
+    display: block;
+    color: var(--elara-koyu);
+    font-size: 14px;
+}
+
+.adm-yukle span {
+    font-size: 12px;
+    color: #8f8582;
+}
+
+.adm-yukle__liste {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+    text-align: left;
+    font-size: 13px;
+}
+
+.adm-yukle__liste li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+    color: var(--elara-koyu);
+}
+
+.adm-yukle__liste .fa {
+    display: inline;
+    font-size: 14px;
+    margin: 0;
+}
+
+.adm-onizleme {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.adm-onizleme img {
+    width: 64px;
+    height: 80px;
+    object-fit: cover;
+    border: 1px solid #eee4e1;
+}
+
+.adm-not {
+    display: flex;
+    gap: 12px;
+    background: #fff8e8;
+    border-left: 4px solid #d9a33a;
+    padding: 14px 18px;
+    font-size: 14px;
+    color: #6b5420;
+    margin-bottom: 26px;
+}
+
+.adm-not .fa {
+    margin-top: 3px;
+}
+
+.adm-form-hata {
+    display: none;
+    background: #fbeaea;
+    border-left: 4px solid #b3261e;
+    color: #8a1c16;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+/* ---------- Mesajlar ---------- */
+.adm-mesaj {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #ffffff;
+    border: none;
+    border-left: 4px solid transparent;
+    padding: 16px 20px;
+    border-bottom: 1px solid #f2ebe9;
+    cursor: pointer;
+}
+
+.adm-mesaj:hover {
+    background: #fcf8f7;
+}
+
+.adm-mesaj.okunmamis {
+    border-left-color: var(--elara-gul);
+}
+
+.adm-mesaj.okunmamis strong {
+    color: var(--elara-koyu);
+}
+
+.adm-mesaj__ust {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 4px;
+    font-size: 13px;
+}
+
+.adm-mesaj__ust time {
+    margin-left: auto;
+    color: #8f8582;
+}
+
+.adm-mesaj p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ---------- Giriş sayfası ---------- */
+.adm-giris {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+    background: linear-gradient(135deg, var(--elara-pudra-acik), var(--elara-krem));
+}
+
+.adm-giris__kart {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    padding: 44px 40px 36px;
+    box-shadow: 0 30px 60px rgba(74, 59, 63, 0.12);
+    border-top: 5px solid var(--elara-pudra);
+}
+
+.adm-giris__kart .elara-logo {
+    display: block;
+    text-align: center;
+    font-size: 40px;
+}
+
+.adm-giris__kart h1 {
+    text-align: center;
+    font-family: var(--font-baslik);
+    font-size: 22px;
+    margin: 10px 0 28px;
+}
+
+.adm-giris__kart .adm-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 14px;
+}
+
+.adm-giris__alt {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+.adm-giris__alt a {
+    color: var(--elara-gul);
+}
+
+/* ---------- Bildirim ---------- */
+.elara-admin .elara-bildirim {
+    left: auto;
+    right: 30px;
+    transform: translate(0, 30px);
+}
+
+.elara-admin .elara-bildirim.gorunur {
+    transform: translate(0, 0);
+}
+
+/* ---------- Mobil ---------- */
+@media only screen and (max-width: 991px) {
+    .adm-yan {
+        transform: translateX(-100%);
+    }
+    .adm-yan.acik {
+        transform: translateX(0);
+        box-shadow: 10px 0 40px rgba(0, 0, 0, 0.25);
+    }
+    .adm-ana {
+        margin-left: 0;
+    }
+    .adm-menu-ac {
+        display: block;
+    }
+    .adm-ust {
+        padding: 14px 18px;
+    }
+    .adm-ust__sag .adm-ust__yazi {
+        display: none;
+    }
+    .adm-icerik {
+        padding: 20px 14px 40px;
+    }
+    .adm-kart {
+        padding: 20px 16px;
+    }
+}
+
+/* İstatistik tablosundaki giriş kutuları */
+.adm-tablo input,
+.adm-tablo select {
+    margin-bottom: 0 !important;
+}
+
+/* Küçük düzeltmeler */
+a.adm-stat,
+a.adm-stat:hover {
+    color: var(--elara-yazi);
+    text-decoration: none;
+}
+
+a.adm-stat:hover {
+    box-shadow: 0 10px 25px rgba(74, 59, 63, 0.08);
+}
+
+.adm-form .adm-yukle__liste small {
+    display: inline;
+    margin: 0;
+}
+
+.adm-tablo td:first-child {
+    white-space: nowrap;
+}
+
+#adm-urun-tablo td:nth-child(2) {
+    min-width: 170px;
+}
+
+#adm-duyuru-tablo td:nth-child(3) {
+    min-width: 220px;
+}

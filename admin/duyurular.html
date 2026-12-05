@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Duyurular | Elara Yönetim Paneli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/font-awesome.min.css">
+    <link rel="stylesheet" href="../css/custom.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body class="elara-admin">
+    <!-- Sol menü -->
+    <aside class="adm-yan" aria-label="Yönetim menüsü">
+        <div class="adm-yan__logo">
+            <a href="panel.html"><span class="elara-logo">Elara<span>.</span></span></a>
+            <small>Yönetim Paneli</small>
+        </div>
+        <nav>
+            <ul class="adm-menu">
+                <li><a href="panel.html"><i class="fa fa-tachometer" aria-hidden="true"></i> Gösterge Paneli</a></li>
+                <li><a href="urunler.html"><i class="fa fa-tags" aria-hidden="true"></i> Ürünler</a></li>
+                <li><a href="duyurular.html" class="aktif"><i class="fa fa-bullhorn" aria-hidden="true"></i> Duyurular</a></li>
+                <li><a href="slider.html"><i class="fa fa-picture-o" aria-hidden="true"></i> Slider</a></li>
+                <li><a href="mesajlar.html"><i class="fa fa-envelope" aria-hidden="true"></i> Şikayet &amp; Öneriler <span class="adm-menu__rozet" id="adm-mesaj-rozet"></span></a></li>
+                <li><a href="sayfalar.html"><i class="fa fa-file-text-o" aria-hidden="true"></i> Sayfa İçerikleri</a></li>
+                <li><a href="birimler.html"><i class="fa fa-building-o" aria-hidden="true"></i> Birimlerimiz</a></li>
+                <li><a href="istatistikler.html"><i class="fa fa-bar-chart" aria-hidden="true"></i> İstatistikler</a></li>
+            </ul>
+        </nav>
+        <div class="adm-yan__alt">
+            <a href="../index.html" target="_blank"><i class="fa fa-external-link"></i> Siteyi Görüntüle</a>
+        </div>
+    </aside>
+
+    <div class="adm-ana">
+        <!-- Üst çubuk -->
+        <header class="adm-ust">
+            <button type="button" class="adm-menu-ac" aria-label="Menüyü aç"><i class="fa fa-bars"></i></button>
+            <h1>Duyurular</h1>
+            <div class="adm-ust__sag">
+                <div class="adm-kullanici">
+                    <span class="elara-avatar">CA</span>
+                    <span class="adm-ust__yazi"><strong>Ceren Alşan</strong><br><small>Yönetici</small></span>
+                </div>
+                <a href="index.html" title="Çıkış yap"><i class="fa fa-sign-out"></i> <span class="adm-ust__yazi">Çıkış</span></a>
+            </div>
+        </header>
+
+        <main class="adm-icerik">
+            <div class="row">
+                <div class="col-xl-5">
+                    <div class="adm-kart">
+                        <div class="adm-kart__baslik"><h3>Yeni Duyuru Ekle</h3></div>
+                        <p class="adm-aciklama">Eklenen duyuru, ana sayfadaki duyurular alanında ve Duyurular sayfasında en üstte görünür.</p>
+                        <form id="adm-duyuru-form" class="adm-form" novalidate>
+                            <div class="adm-form-hata" id="d-hata" role="alert"></div>
+                            <label for="d-baslik">Başlık *</label>
+                            <input type="text" id="d-baslik" maxlength="90" placeholder="Örn: Yılbaşı Kampanyası Başladı">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <label for="d-tur">Duyuru Türü</label>
+                                    <select id="d-tur">
+                                        <option>Kampanya</option>
+                                        <option>Duyuru</option>
+                                        <option>Fırsat</option>
+                                    </select>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="d-tarih">Yayın Tarihi</label>
+                                    <input type="date" id="d-tarih">
+                                </div>
+                            </div>
+                            <label for="d-ozet">Kısa Özet</label>
+                            <input type="text" id="d-ozet" maxlength="140" placeholder="Listede başlığın altında görünür">
+                            <small>Boş bırakılırsa içeriğin başından otomatik oluşturulur.</small>
+                            <label for="d-icerik">İçerik *</label>
+                            <textarea id="d-icerik" rows="6" placeholder="Duyurunun tamamı (açılır pencerede gösterilir)"></textarea>
+
+                            <span class="adm-form__etiket">Ekler</span>
+                            <div class="adm-yukle" data-ikon="fa-file-pdf-o">
+                                <i class="fa fa-file-pdf-o" aria-hidden="true"></i>
+                                <strong>PDF Belgesi</strong>
+                                <span>Kampanya koşulları, katalog vb. (en fazla 1,5 MB)</span>
+                                <input type="file" id="d-pdf" accept=".pdf,application/pdf" multiple aria-label="PDF Belgesi">
+                                <ul class="adm-yukle__liste"></ul>
+                            </div>
+                            <div class="adm-yukle" data-ikon="fa-file-word-o">
+                                <i class="fa fa-file-word-o" aria-hidden="true"></i>
+                                <strong>Word Belgesi</strong>
+                                <span>.doc veya .docx (en fazla 1,5 MB)</span>
+                                <input type="file" id="d-word" accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple aria-label="Word Belgesi">
+                                <ul class="adm-yukle__liste"></ul>
+                            </div>
+                            <div class="adm-yukle" data-ikon="fa-file-image-o">
+                                <i class="fa fa-file-image-o" aria-hidden="true"></i>
+                                <strong>Resim</strong>
+                                <span>Afiş, görsel (JPG, PNG)</span>
+                                <input type="file" id="d-resim" accept="image/*" multiple aria-label="Resim">
+                                <ul class="adm-yukle__liste"></ul>
+                            </div>
+                            <button type="submit" class="adm-btn"><i class="fa fa-paper-plane"></i> Duyuruyu Yayınla</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-xl-7">
+                    <div class="adm-kart">
+                        <div class="adm-kart__baslik"><h3>Tüm Duyurular</h3><span class="adm-etiket" id="adm-duyuru-sayi"></span></div>
+                        <p class="adm-aciklama">En yeniden en eskiye sıralı.</p>
+                        <div class="adm-tablo-sar">
+                            <table class="adm-tablo">
+                                <thead><tr><th>Tarih</th><th>Tür</th><th>Başlık</th><th>Ekler</th><th></th></tr></thead>
+                                <tbody id="adm-duyuru-tablo"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/jquery-3.3.1.min.js"></script>
+    <script src="../js/bootstrap.min.js"></script>
+    <script src="../js/elara-veri.js"></script>
+    <script src="../js/elara.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>

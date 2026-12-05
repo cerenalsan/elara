@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>İstatistikler | Elara Yönetim Paneli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/font-awesome.min.css">
+    <link rel="stylesheet" href="../css/custom.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body class="elara-admin">
+    <!-- Sol menü -->
+    <aside class="adm-yan" aria-label="Yönetim menüsü">
+        <div class="adm-yan__logo">
+            <a href="panel.html"><span class="elara-logo">Elara<span>.</span></span></a>
+            <small>Yönetim Paneli</small>
+        </div>
+        <nav>
+            <ul class="adm-menu">
+                <li><a href="panel.html"><i class="fa fa-tachometer" aria-hidden="true"></i> Gösterge Paneli</a></li>
+                <li><a href="urunler.html"><i class="fa fa-tags" aria-hidden="true"></i> Ürünler</a></li>
+                <li><a href="duyurular.html"><i class="fa fa-bullhorn" aria-hidden="true"></i> Duyurular</a></li>
+                <li><a href="slider.html"><i class="fa fa-picture-o" aria-hidden="true"></i> Slider</a></li>
+                <li><a href="mesajlar.html"><i class="fa fa-envelope" aria-hidden="true"></i> Şikayet &amp; Öneriler <span class="adm-menu__rozet" id="adm-mesaj-rozet"></span></a></li>
+                <li><a href="sayfalar.html"><i class="fa fa-file-text-o" aria-hidden="true"></i> Sayfa İçerikleri</a></li>
+                <li><a href="birimler.html"><i class="fa fa-building-o" aria-hidden="true"></i> Birimlerimiz</a></li>
+                <li><a href="istatistikler.html" class="aktif"><i class="fa fa-bar-chart" aria-hidden="true"></i> İstatistikler</a></li>
+            </ul>
+        </nav>
+        <div class="adm-yan__alt">
+            <a href="../index.html" target="_blank"><i class="fa fa-external-link"></i> Siteyi Görüntüle</a>
+        </div>
+    </aside>
+
+    <div class="adm-ana">
+        <!-- Üst çubuk -->
+        <header class="adm-ust">
+            <button type="button" class="adm-menu-ac" aria-label="Menüyü aç"><i class="fa fa-bars"></i></button>
+            <h1>İstatistikler</h1>
+            <div class="adm-ust__sag">
+                <div class="adm-kullanici">
+                    <span class="elara-avatar">CA</span>
+                    <span class="adm-ust__yazi"><strong>Ceren Alşan</strong><br><small>Yönetici</small></span>
+                </div>
+                <a href="index.html" title="Çıkış yap"><i class="fa fa-sign-out"></i> <span class="adm-ust__yazi">Çıkış</span></a>
+            </div>
+        </header>
+
+        <main class="adm-icerik">
+            <div class="adm-not">
+                <i class="fa fa-info-circle"></i>
+                <div>"Sayılarla Elara" sayfasının üstündeki rakamlar. Kaydettiğinde sayfa yeni rakamlarla açılır.</div>
+            </div>
+            <div class="adm-kart adm-form">
+                <div class="adm-kart__baslik"><h3>Rakamlar</h3><a href="../sayilarla-elara.html" target="_blank" class="adm-btn adm-btn--acik adm-btn--kucuk"><i class="fa fa-eye"></i> Sayfayı Gör</a></div>
+                <div class="adm-tablo-sar">
+                    <table class="adm-tablo">
+                        <thead><tr><th></th><th>Etiket</th><th>Değer</th><th>Ek</th></tr></thead>
+                        <tbody id="adm-istatistik-tablo"></tbody>
+                    </table>
+                </div>
+                <br>
+                <button type="button" class="adm-btn" id="adm-istatistik-kaydet"><i class="fa fa-check"></i> Kaydet</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/jquery-3.3.1.min.js"></script>
+    <script src="../js/bootstrap.min.js"></script>
+    <script src="../js/elara-veri.js"></script>
+    <script src="../js/elara.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>

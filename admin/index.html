@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Giriş | Elara Yönetim Paneli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/font-awesome.min.css">
+    <link rel="stylesheet" href="../css/custom.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body class="elara-admin">
+    <main class="adm-giris">
+        <div class="adm-giris__kart">
+            <span class="elara-logo">Elara<span>.</span></span>
+            <h1>Yönetim Paneli Girişi</h1>
+            <!-- Sunucu tarafı kod olmadığı için gerçek şifre kontrolü yapılmaz;
+                 alanlar doluysa panele yönlendirilir. -->
+            <form id="adm-giris-form" class="adm-form" novalidate>
+                <div class="adm-form-hata" id="g-hata" role="alert"></div>
+                <label for="g-kullanici">Kullanıcı Adı</label>
+                <input type="text" id="g-kullanici" autocomplete="username" placeholder="ornek: yonetici">
+                <label for="g-sifre">Şifre</label>
+                <input type="password" id="g-sifre" autocomplete="current-password" placeholder="••••••••">
+                <label class="adm-onay"><input type="checkbox"> Beni hatırla</label>
+                <button type="submit" class="adm-btn"><i class="fa fa-sign-in"></i> Giriş Yap</button>
+            </form>
+            <p class="adm-giris__alt"><a href="../index.html"><i class="fa fa-arrow-left"></i> Siteye dön</a></p>
+        </div>
+    </main>
+
+    <script src="../js/jquery-3.3.1.min.js"></script>
+    <script src="../js/bootstrap.min.js"></script>
+    <script src="../js/elara-veri.js"></script>
+    <script src="../js/elara.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>

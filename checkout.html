@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Elara - Kadın modası, elbise, çanta ve ayakkabı">
+    <meta name="keywords" content="Elara, kadın giyim, moda, butik">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Elara | Kadın Modası</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito+Sans:wght@300;400;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+    <!-- Css Styles -->
+    <link rel="stylesheet" href="css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="css/font-awesome.min.css" type="text/css">
+    <link rel="stylesheet" href="css/elegant-icons.css" type="text/css">
+    <link rel="stylesheet" href="css/magnific-popup.css" type="text/css">
+    <link rel="stylesheet" href="css/nice-select.css" type="text/css">
+    <link rel="stylesheet" href="css/owl.carousel.min.css" type="text/css">
+    <link rel="stylesheet" href="css/slicknav.min.css" type="text/css">
+    <link rel="stylesheet" href="css/style.css" type="text/css">
+    <link rel="stylesheet" href="css/custom.css" type="text/css">
+</head>
+
+<body>
+    <!-- Page Preloder -->
+    <div id="preloder">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Offcanvas Menu Begin (mobil menü) -->
+    <div class="offcanvas-menu-overlay"></div>
+    <div class="offcanvas-menu-wrapper">
+        <div class="offcanvas__option">
+            <div class="offcanvas__links">
+                <a href="./admin/index.html">Yönetici Girişi</a>
+            </div>
+            <div class="offcanvas__top__hover">
+                <span>TL <i class="arrow_carrot-down"></i></span>
+                <ul>
+                    <li>TL</li>
+                    <li>USD</li>
+                    <li>EUR</li>
+                </ul>
+            </div>
+        </div>
+        <div class="offcanvas__nav__option">
+            <a href="#" class="search-switch" aria-label="Ara"><img src="img/icon/search.png" alt=""></a>
+            <a href="#" aria-label="Favoriler"><img src="img/icon/heart.png" alt=""></a>
+            <a href="./shopping-cart.html" aria-label="Sepet"><img src="img/icon/cart.png" alt=""> <span>0</span></a>
+            <div class="price">0,00 ₺</div>
+        </div>
+        <div id="mobile-menu-wrap"></div>
+        <div class="offcanvas__text">
+            <p>750 TL üzeri ücretsiz kargo · 30 gün koşulsuz iade</p>
+        </div>
+    </div>
+    <!-- Offcanvas Menu End -->
+
+    <!-- Header Section Begin -->
+    <!-- Bu header tüm sayfalarda birebir aynıdır (sadece aktif menü öğesi değişir) -->
+    <header class="header">
+        <div class="header__top">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6 col-md-7">
+                        <div class="header__top__left">
+                            <p>750 TL üzeri ücretsiz kargo · 30 gün koşulsuz iade</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-5">
+                        <div class="header__top__right">
+                            <div class="header__top__links">
+                                <a href="./admin/index.html"><i class="fa fa-lock" aria-hidden="true"></i> Yönetici Girişi</a>
+                            </div>
+                            <div class="header__top__hover">
+                                <span>TL <i class="arrow_carrot-down"></i></span>
+                                <ul>
+                                    <li>TL</li>
+                                    <li>USD</li>
+                                    <li>EUR</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 1. satır: logo ve ikonlar -->
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 col-md-6 col-8">
+                    <div class="header__logo">
+                        <a href="./index.html" aria-label="Elara ana sayfa"><span class="elara-logo">Elara<span>.</span></span></a>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6">
+                    <div class="header__nav__option">
+                        <a href="#" class="search-switch" aria-label="Ara"><img src="img/icon/search.png" alt=""></a>
+                        <a href="#" aria-label="Favoriler"><img src="img/icon/heart.png" alt=""></a>
+                        <a href="./shopping-cart.html" aria-label="Sepet"><img src="img/icon/cart.png" alt=""> <span>0</span></a>
+                        <div class="price">0,00 ₺</div>
+                    </div>
+                </div>
+            </div>
+            <div class="canvas__open" aria-label="Menüyü aç"><i class="fa fa-bars"></i></div>
+        </div>
+        <!-- 2. satır: ana menü (tam genişlik, ortalı) -->
+        <div class="elara-menu-row">
+            <div class="container">
+                <nav class="header__menu mobile-menu" aria-label="Ana menü">
+                    <ul>
+                            <li><a href="./index.html">Ana Sayfa</a></li>
+                            <li class="active"><a href="./shop.html">Ürünlerimiz <i class="fa fa-angle-down" aria-hidden="true"></i></a>
+                                <ul class="dropdown">
+                                    <li><a href="./shop.html?kategori=giyim">Giyim</a></li>
+                                    <li><a href="./shop.html?kategori=dis-giyim">Dış Giyim</a></li>
+                                    <li><a href="./shop.html?kategori=canta">Çanta</a></li>
+                                    <li><a href="./shop.html?kategori=ayakkabi">Ayakkabı</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="./magazalarimiz.html">Birimlerimiz <i class="fa fa-angle-down" aria-hidden="true"></i></a>
+                                <ul class="dropdown">
+                                    <li><a href="./magazalarimiz.html">Mağazalarımız</a></li>
+                                    <li><a href="./musteri-hizmetleri.html">Müşteri Hizmetleri</a></li>
+                                    <li><a href="./kurumsal-satis.html">Kurumsal Satış</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="./duyurular.html">Duyurular</a></li>
+                            <li><a href="./sayilarla-elara.html">Sayılarla Elara</a></li>
+                            <li><a href="./about.html">Hakkımızda</a></li>
+                            <li><a href="./misyon-vizyon.html">Misyon-Vizyon</a></li>
+                            <li><a href="./contact.html">İletişim</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <!-- Header Section End -->
+
+    <!-- Breadcrumb Section Begin -->
+    <section class="breadcrumb-option">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb__text">
+                        <h4>Ödeme</h4>
+                        <div class="breadcrumb__links">
+                            <a href="./index.html">Ana Sayfa</a>
+                            <a href="./shop.html">Ürünlerimiz</a>
+                            <span>Ödeme</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Breadcrumb Section End -->
+
+    <!-- Checkout Section Begin -->
+    <!-- Sipariş özeti sepetten okunur. Sunucu olmadığı için sipariş gerçekten
+         oluşturulmaz; form gönderilince onay ekranı gösterilir ve sepet boşaltılır. -->
+    <section class="checkout spad">
+        <div class="container">
+            <div class="checkout__form" id="elara-odeme-alani">
+                <form id="elara-odeme-form" novalidate>
+                    <div class="row">
+                        <div class="col-lg-8 col-md-6">
+                            <h6 class="checkout__title">Teslimat Bilgileri</h6>
+                            <div class="elara-form-hata" id="odeme-hata" role="alert"></div>
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <div class="checkout__input">
+                                        <p><label for="o-ad">Ad</label><span>*</span></p>
+                                        <input type="text" id="o-ad" required>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="checkout__input">
+                                        <p><label for="o-soyad">Soyad</label><span>*</span></p>
+                                        <input type="text" id="o-soyad" required>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="checkout__input">
+                                        <p><label for="o-telefon">Telefon</label><span>*</span></p>
+                                        <input type="tel" id="o-telefon" required placeholder="05xx xxx xx xx">
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="checkout__input">
+                                        <p><label for="o-eposta">E-posta</label><span>*</span></p>
+                                        <input type="email" id="o-eposta" required>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="checkout__input">
+                                        <p><label for="o-il">İl</label><span>*</span></p>
+                                        <input type="text" id="o-il" required>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="checkout__input">
+                                        <p><label for="o-ilce">İlçe</label><span>*</span></p>
+                                        <input type="text" id="o-ilce" required>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12">
+                                    <div class="checkout__input">
+                                        <p><label for="o-adres">Açık Adres</label><span>*</span></p>
+                                        <input type="text" id="o-adres" required placeholder="Mahalle, cadde, sokak, bina ve daire no">
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="checkout__input">
+                                        <p><label for="o-posta">Posta Kodu</label></p>
+                                        <input type="text" id="o-posta">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="checkout__input">
+                                <p><label for="o-not">Sipariş Notu</label></p>
+                                <input type="text" id="o-not" placeholder="Örn: Kapıcıya bırakılabilir">
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="checkout__order">
+                                <h4 class="order__title">Siparişiniz</h4>
+                                <div class="checkout__order__products">Ürün <span>Toplam</span></div>
+                                <ul class="checkout__total__products" id="elara-odeme-urunler"></ul>
+                                <ul class="checkout__total__all" id="elara-odeme-toplam"></ul>
+                                <fieldset class="elara-odeme-yontem">
+                                    <legend>Ödeme Yöntemi</legend>
+                                    <label><input type="radio" name="odeme" value="Kredi / Banka Kartı" checked> Kredi / Banka Kartı</label>
+                                    <label><input type="radio" name="odeme" value="Havale / EFT"> Havale / EFT</label>
+                                    <label><input type="radio" name="odeme" value="Kapıda Ödeme"> Kapıda Ödeme</label>
+                                    <small>Kart bilgileriniz bir sonraki adımda bankanın güvenli ödeme sayfasında alınır.</small>
+                                </fieldset>
+                                <label class="elara-onay-kutu"><input type="checkbox" id="o-sozlesme"> Mesafeli satış sözleşmesini okudum ve kabul ediyorum.</label>
+                                <button type="submit" class="site-btn">Siparişi Tamamla</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="row" id="elara-odeme-tamam" style="display: none;">
+                <div class="col-12 text-center elara-bos-sepet">
+                    <i class="fa fa-check-circle" aria-hidden="true"></i>
+                    <h4>Siparişiniz alındı!</h4>
+                    <p>Sipariş numaranız <strong id="elara-siparis-no"></strong>. Sipariş özetiniz e-posta adresinize gönderilecektir.</p>
+                    <a href="./index.html" class="primary-btn">Ana Sayfaya Dön</a>
+                </div>
+            </div>
+            <div class="row" id="elara-odeme-bos" style="display: none;">
+                <div class="col-12 text-center elara-bos-sepet">
+                    <i class="fa fa-shopping-bag" aria-hidden="true"></i>
+                    <h4>Sepetiniz boş</h4>
+                    <p>Ödeme yapabilmek için önce sepetinize ürün eklemelisiniz.</p>
+                    <a href="./shop.html" class="primary-btn">Ürünleri Keşfet</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Checkout Section End -->
+
+    <!-- Footer Section Begin -->
+    <!-- Bu footer tüm sayfalarda birebir aynıdır -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="footer__about">
+                        <div class="footer__logo">
+                            <a href="./index.html" aria-label="Elara ana sayfa"><span class="elara-logo">Elara<span>.</span></span></a>
+                        </div>
+                        <p>2019'da İstanbul Nişantaşı'nda kurulan Elara; kaliteli, uzun ömürlü ve ulaşılabilir kadın giyim ve aksesuar koleksiyonlarını mağazalarında ve online mağazasında sunar.</p>
+                        <div class="elara-sosyal">
+                            <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa fa-instagram"></i></a>
+                            <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa fa-facebook"></i></a>
+                            <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fa fa-twitter"></i></a>
+                            <a href="https://www.pinterest.com/" target="_blank" rel="noopener" aria-label="Pinterest"><i class="fa fa-pinterest-p"></i></a>
+                            <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa fa-youtube-play"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-3 col-sm-6">
+                    <div class="footer__widget">
+                        <h6>Kurumsal</h6>
+                        <ul>
+                            <li><a href="./about.html">Hakkımızda</a></li>
+                            <li><a href="./misyon-vizyon.html">Misyon-Vizyon</a></li>
+                            <li><a href="./magazalarimiz.html">Mağazalarımız</a></li>
+                            <li><a href="./kurumsal-satis.html">Kurumsal Satış</a></li>
+                            <li><a href="./sayilarla-elara.html">Sayılarla Elara</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-3 col-sm-6">
+                    <div class="footer__widget">
+                        <h6>Yardım</h6>
+                        <ul>
+                            <li><a href="./musteri-hizmetleri.html">Müşteri Hizmetleri</a></li>
+                            <li><a href="./musteri-hizmetleri.html#sssListesi">Sıkça Sorulan Sorular</a></li>
+                            <li><a href="./contact.html#sikayet-formu">Şikayet ve Öneri</a></li>
+                            <li><a href="./duyurular.html">Duyurular</a></li>
+                            <li><a href="./contact.html">İletişim</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <div class="footer__widget">
+                        <h6>İletişim</h6>
+                        <ul class="elara-footer-iletisim">
+                            <li><i class="fa fa-map-marker" aria-hidden="true"></i> Elara Merkez Ofis<br>Abdi İpekçi Caddesi No: 18 Kat: 3<br>34367 Nişantaşı, Şişli / İstanbul</li>
+                            <li><i class="fa fa-phone" aria-hidden="true"></i> <a href="tel:08505553525">0850 555 35 25</a></li>
+                            <li><i class="fa fa-envelope-o" aria-hidden="true"></i> <a href="mailto:info@elara.com.tr">info@elara.com.tr</a></li>
+                            <li><i class="fa fa-globe" aria-hidden="true"></i> <a href="./index.html">www.elara.com.tr</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <div class="footer__copyright__text">
+                        <p class="elara-tasarimci">
+                            Web Tasarım: <strong>Ceren Alşan</strong> · Öğrenci No: 241307059 ·
+                            Kocaeli Üniversitesi Bilişim Sistemleri Mühendisliği · TBL303 Web Tasarımı Projesi
+                        </p>
+                        <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                        <p>© 2026 Elara. Tüm hakları saklıdır. | Bu site <i class="fa fa-heart-o"
+                            aria-hidden="true"></i> ile <a href="https://colorlib.com" target="_blank" rel="noopener">Colorlib</a>
+                            şablonu temel alınarak tasarlanmıştır.
+                        </p>
+                        <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer Section End -->
+
+    <!-- Search Begin -->
+    <div class="search-model">
+        <div class="h-100 d-flex align-items-center justify-content-center">
+            <div class="search-close-switch">+</div>
+            <form class="search-model-form" action="./shop.html">
+                <input type="text" id="search-input" placeholder="Ürün ara..." name="ara" aria-label="Ürün ara">
+            </form>
+        </div>
+    </div>
+    <!-- Search End -->
+
+    <!-- Js Plugins -->
+    <script src="js/jquery-3.3.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery.nice-select.min.js"></script>
+    <script src="js/jquery.nicescroll.min.js"></script>
+    <script src="js/jquery.magnific-popup.min.js"></script>
+    <script src="js/jquery.countdown.min.js"></script>
+    <script src="js/jquery.slicknav.js"></script>
+    <script src="js/mixitup.min.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/elara-veri.js"></script>
+    <script src="js/elara.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
