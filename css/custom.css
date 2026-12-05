@@ -661,6 +661,33 @@ textarea:focus-visible {
     color: #ffffff;
 }
 
+/* Seçili etiket (filtre birleştirme) */
+.shop__sidebar__tags a.aktif {
+    background: var(--elara-gul);
+    color: #ffffff;
+}
+
+/* Seçili filtreler ve "Filtreleri Temizle" */
+.elara-secili-filtreler {
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.elara-secili-filtreler span {
+    display: inline-block;
+    margin: 0 6px 8px 0;
+    padding: 4px 10px;
+    background: var(--elara-pudra-acik);
+    color: var(--elara-koyu);
+}
+
+.elara-secili-filtreler a {
+    display: inline-block;
+    color: var(--elara-gul);
+    font-weight: 700;
+    text-decoration: underline;
+}
+
 .elara-bos {
     padding: 60px 0;
 }
@@ -855,7 +882,7 @@ textarea:focus-visible {
     text-align: center;
     font-weight: 700;
     -moz-appearance: textfield;
-        appearance: textfield;
+    appearance: textfield;
 }
 
 .elara-adet input::-webkit-outer-spin-button,

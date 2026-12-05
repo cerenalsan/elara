@@ -216,11 +216,62 @@ function elaraMagazaOlustur() {
     });
     document.getElementById('elara-kategori-listesi').innerHTML = liste;
 
-    // Seçili fiyat aralığını işaretle
-    document.querySelectorAll('#elara-fiyat-listesi a').forEach(function (a) {
-        if (a.getAttribute('data-fiyat') === fiyat) a.classList.add('aktif');
+    // ---- Filtreleri birleştirme ----
+    // Kenar çubuğundaki her link, şu anki filtreleri koruyup sadece kendi
+    // filtresini ekler. Seçili olan bir filtreye tekrar tıklanınca kaldırılır.
+    // Örn. ?kategori=canta iken "0-1500" -> ?kategori=canta&fiyat=0-1500
+    var simdiki = new URLSearchParams(window.location.search);
+    document.querySelectorAll('.shop__sidebar a[href^="./shop.html"]').forEach(function (a) {
+        var linkParam = new URLSearchParams(a.getAttribute('href').split('?')[1] || '');
+        var yeni = new URLSearchParams(simdiki.toString());
+        var secili = true;
+        if ([...linkParam.keys()].length === 0) {           // "Tüm Ürünler": sadece kategoriyi kaldır
+            secili = !kategori;
+            yeni.delete('kategori');
+        } else {
+            linkParam.forEach(function (deger, anahtar) {
+                if (simdiki.get(anahtar) !== deger) secili = false;
+            });
+            linkParam.forEach(function (deger, anahtar) {
+                if (secili) yeni.delete(anahtar);           // seçiliyse kaldır
+                else yeni.set(anahtar, deger);              // değilse ekle / değiştir
+            });
+        }
+        a.classList.toggle('aktif', secili);
+        var qs = yeni.toString();
+        a.setAttribute('href', './shop.html' + (qs ? '?' + qs : ''));
+        if (secili && [...linkParam.keys()].length) a.setAttribute('title', 'Bu filtreyi kaldır');
+    });
+
+    // Arama yapılırken diğer filtreler de korunur
+    var aramaFormu = document.querySelector('.shop__sidebar__search form');
+    ['kategori', 'fiyat', 'etiket'].forEach(function (k) {
+        if (simdiki.get(k)) {
+            var gizli = document.createElement('input');
+            gizli.type = 'hidden'; gizli.name = k; gizli.value = simdiki.get(k);
+            aramaFormu.appendChild(gizli);
+        }
     });
     if (ara) document.getElementById('elara-ara').value = ara;
+
+    // Seçili filtreleri göster + "Filtreleri Temizle"
+    var etiketler = [];
+    if (kategori && ELARA_KATEGORILER[kategori]) etiketler.push(ELARA_KATEGORILER[kategori]);
+    if (fiyat) {
+        var fa = document.querySelector('#elara-fiyat-listesi a[data-fiyat="' + fiyat + '"]');
+        etiketler.push(fa ? fa.textContent : fiyat + ' ₺');
+    }
+    if (etiket === 'yeni') etiketler.push('Yeni Gelenler');
+    if (etiket === 'indirim') etiketler.push('İndirimdekiler');
+    if (ara) etiketler.push('“' + ara + '”');
+    if (etiketler.length) {
+        var kutu = document.createElement('div');
+        kutu.className = 'elara-secili-filtreler';
+        kutu.innerHTML = etiketler.map(function (e) { return '<span>' + e + '</span>'; }).join('') +
+            '<a href="./shop.html">Filtreleri Temizle</a>';
+        var arama = document.querySelector('.shop__sidebar__search');
+        arama.parentNode.insertBefore(kutu, arama.nextSibling);
+    }
 
     // Filtreleri uygula
     var sonuc = ELARA_URUNLER.filter(function (u) {
