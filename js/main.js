@@ -17,9 +17,11 @@
     $(window).on('load', function () {
         $(".loader").fadeOut();
         $("#preloder").delay(200).fadeOut("slow");
+
         // ELARA: Slider'ı sayfa tamamen yüklendikten sonra (yükleme ekranı
         // kaybolunca) baştan başlat. Böylece ilk açılışta da hemen ilerler.
-        $(".hero__slider").trigger('stop.owl.autoplay').trigger('play.owl.autoplay', [3000]);
+        $(".hero__slider").trigger('stop.owl.autoplay').trigger('play.owl.autoplay', [4000]);
+
         /*------------------
             Gallery filter
         --------------------*/
@@ -94,11 +96,11 @@
         navText: ["<span class='arrow_left'><span/>", "<span class='arrow_right'><span/>"],
         animateOut: 'fadeOut',
         animateIn: 'fadeIn',
-        smartSpeed: 1200,
+        smartSpeed: 900,             // geçiş animasyonunun süresi (ms)
         autoHeight: false,
         // ELARA: Slider otomatik ilerlesin (isterler gereği)
         autoplay: true,
-        autoplayTimeout: 4000,       // 5 saniyede bir sonraki slayt
+        autoplayTimeout: 4000,       // 4 saniyede bir sonraki slayt
         autoplayHoverPause: true     // fare üzerindeyken dursun (okuma kolaylığı)
     });
 
