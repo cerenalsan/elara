@@ -1872,3 +1872,12 @@ textarea:focus-visible {
     right: 0;
     min-width: 220px;
 }
+
+/* Telefonda "Sırala" sola hizalı durduğu için liste de soldan açılsın,
+   yoksa ekranın sol kenarından dışarı taşıyor. */
+@media only screen and (max-width: 767px) {
+    .shop__product__option__right .nice-select .list {
+        left: 0;
+        right: auto;
+    }
+}
